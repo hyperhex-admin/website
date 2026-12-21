@@ -1,0 +1,412 @@
+/* ------------------------------------------------------------------ *
+ * LIVE WIDGETS — "Paper Widgets (Cables)" showcase on the homepage.
+ * Every size inside .pw-stage is a pixel of a 1080 × 1080 stage that
+ * widgets.js scales to fit .pw-frame. Tokens are scoped to .pw-frame so
+ * they never clash with the site's own :root variables.
+ * ------------------------------------------------------------------ */
+
+.pw-section {
+  padding: 8rem 5vw;
+  overflow: hidden;
+}
+.pw-header { max-width: 640px; margin: 0 auto 3rem; text-align: center; }
+.pw-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--white); line-height: 1;
+  margin-bottom: .8rem;
+}
+.pw-header p { font-size: 1rem; color: var(--muted); font-weight: 300; }
+
+@media (max-width: 600px) {
+  .pw-section { padding: 6rem 0; }
+  .pw-header { padding: 0 5vw; }
+}
+
+.pw-frame {
+  /* Stage and grid */
+  --grid-margin: 76px;
+  --grid-step: 316px;
+  --cell: 296px;
+  --cell-wide: 612px;
+
+  /* Palette */
+  --ground: #060808;
+  --ground-glow:
+    radial-gradient(38% 46% at 50% 48%, rgba(47, 209, 161, 0.26), transparent 70%),
+    radial-gradient(26% 40% at 90% 22%, rgba(47, 209, 161, 0.22), transparent 70%),
+    radial-gradient(26% 44% at 88% 86%, rgba(30, 137, 160, 0.22), transparent 70%),
+    radial-gradient(26% 46% at 8% 82%, rgba(47, 209, 161, 0.24), transparent 70%),
+    radial-gradient(22% 36% at 12% 14%, rgba(47, 209, 161, 0.12), transparent 70%);
+  --ground-dots: radial-gradient(rgba(255, 255, 255, 0.15) 1.2px, transparent 1.6px);
+  --tile:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.02)),
+    linear-gradient(180deg, rgba(22, 30, 29, 0.86), rgba(12, 17, 17, 0.86));
+  --ink: #f2f4f3;
+  --ink-rgb: 0 255 178;
+  --muted: #9a9f9c;
+  --icon: #b5b9b6;
+  --count: rgba(255, 255, 255, 0.8);
+  --accent: #00ffb2;
+  --accent-deep: #2fd1a1;
+  --accent-core: #59f5c9;
+  --accent-fill: linear-gradient(90deg, #2fd1a1, #9dffe1);
+  --accent-button: linear-gradient(180deg, #7dffd6, #22b88e);
+  --accent-button-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -8px 12px -6px rgba(0, 60, 40, 0.6),
+    0 0 30px rgba(0, 255, 178, 0.5), 0 8px 16px -4px rgba(0, 0, 0, 0.7);
+  --on-accent: #062118;
+  --glow-line: drop-shadow(0 0 3px rgba(0, 255, 178, 0.75)) drop-shadow(0 0 9px rgba(0, 255, 178, 0.45));
+  --glow-dot: 0 0 10px #00ffb2;
+  --glow-port: 0 0 14px 2px rgba(0, 255, 178, 0.9);
+  --line: rgba(255, 255, 255, 0.1);
+  --wash: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  --wash-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -8px 12px -6px rgba(0, 0, 0, 0.6),
+    0 8px 14px -4px rgba(0, 0, 0, 0.6);
+  --track: rgba(0, 0, 0, 0.4);
+  --track-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 0 rgba(255, 255, 255, 0.08);
+  --neutral-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
+  --hair: rgba(255, 255, 255, 0.16);
+  --marker: rgba(255, 255, 255, 0.22);
+  --dotted: rgba(255, 255, 255, 0.24);
+  --sun-glow: rgba(0, 255, 178, 0.22);
+  --port: #1a1c1b;
+  --port-ring: rgba(255, 255, 255, 0.35);
+
+  /* Type */
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", monospace;
+  --small: 13px;
+  --tiny: 10.5px;
+  --pad: 26px;
+  --round: 99px;
+  --tile-radius: 28px;
+  --tile-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 -30px 50px -30px rgba(0, 0, 0, 0.6), inset 0 24px 40px -30px rgba(255, 255, 255, 0.1),
+    0 40px 70px -24px rgba(0, 0, 0, 0.9), 0 10px 20px -6px rgba(0, 0, 0, 0.55);
+  --label-left: 26px;
+
+  position: relative;
+  width: min(100%, 880px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+/* The green-lit ground: larger than the stage and masked so it melts into the page with no edge */
+.pw-ground {
+  position: absolute;
+  inset: -18%;
+  background: var(--ground-glow), var(--ground);
+  -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(50% 50% at 50% 50%, #000 60%, transparent 100%);
+  pointer-events: none;
+}
+.pw-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--ground-dots);
+  background-size: 28px 28px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(50% 50% at 50% 50%, #000 35%, transparent 100%);
+}
+
+.pw-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1080px;
+  transform-origin: 0 0;
+  transform: scale(var(--s, 1));
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: normal;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+.pw-stage svg { display: block; }
+
+/* ---------- Tile + label ---------- */
+.pw-tile {
+  position: absolute;
+  left: calc(var(--grid-margin) + var(--col) * var(--grid-step));
+  top: calc(var(--grid-margin) + var(--row) * var(--grid-step));
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: var(--tile-radius);
+  background: var(--tile);
+  overflow: hidden;
+  box-shadow: var(--tile-shadow);
+  opacity: 0;
+}
+.pw-open { overflow: visible; }
+.pw-wide { width: var(--cell-wide); }
+
+.pw-label {
+  position: absolute;
+  left: var(--label-left);
+  top: 22px;
+  font: 400 14px "Geist", system-ui, sans-serif;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: var(--glow-dot);
+}
+
+/* ---------- 1. Gauge (weather layout) ---------- */
+.pw-w-range { position: absolute; right: var(--pad); top: 22px; font-size: var(--small); color: var(--muted); }
+.pw-w-temp {
+  position: absolute; left: 22px; top: 58px;
+  font-size: 92px; letter-spacing: -0.03em; line-height: 1;
+}
+.pw-w-sky { position: absolute; left: 27px; top: 160px; font-size: 15px; }
+.pw-w-arc { position: absolute; left: 24px; top: 182px; overflow: visible; }
+.pw-w-dotted { fill: none; stroke: var(--dotted); }
+.pw-w-horizon { stroke: var(--hair); }
+.pw-w-lit { fill: none; stroke: var(--accent-core); stroke-linecap: round; filter: var(--glow-line); }
+.pw-w-port { fill: var(--port); stroke: var(--port-ring); stroke-width: 2; }
+.pw-w-portlit { fill: var(--accent); filter: var(--glow-line); }
+.pw-w-glow { fill: var(--sun-glow); }
+.pw-w-sun { fill: #b8ffea; filter: var(--glow-line); }
+.pw-w-time {
+  position: absolute; top: 268px;
+  font-family: var(--font-mono); font-weight: 500; font-size: var(--tiny); color: var(--muted);
+}
+.pw-w-from { left: var(--pad); }
+.pw-w-to { right: var(--pad); }
+
+/* ---------- 2. Production line (now-playing layout) ---------- */
+.pw-player { --label-left: 300px; }
+.pw-np-cover {
+  position: absolute; left: 24px; top: 24px;
+  width: 248px; height: 248px; border-radius: 24px; overflow: hidden;
+}
+.pw-np-cover::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.pw-np-art { position: absolute; inset: 0; }
+.pw-np-artA {
+  background:
+    radial-gradient(70% 60% at 78% 16%, rgba(47, 209, 161, 0.34), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.13) 1.2px, transparent 1.6px) 0 0 / 28px 28px, #060808;
+}
+.pw-np-aDisc {
+  position: absolute; right: -56px; top: -40px; width: 190px; height: 190px; border-radius: 50%;
+  background: linear-gradient(160deg, rgba(150, 255, 225, 0.9), rgba(40, 190, 150, 0.8) 46%, rgba(16, 110, 89, 0.85));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 50px rgba(160, 255, 232, 0.35),
+    inset 0 -40px 60px -30px rgba(0, 50, 37, 0.6), 0 0 80px rgba(0, 255, 178, 0.35);
+}
+.pw-np-aRule {
+  position: absolute; left: 22px; bottom: 30px; width: 120px; height: 2px;
+  border-radius: var(--round); background: var(--accent-core);
+  box-shadow: 0 0 9px 1px rgba(0, 255, 178, 0.6);
+}
+.pw-np-aMark {
+  position: absolute; left: 22px; bottom: 42px;
+  font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: 1px; color: var(--muted);
+}
+.pw-np-artB { background: linear-gradient(180deg, rgba(60, 90, 90, 0.28), rgba(10, 16, 16, 0.5)), #0c1011; }
+.pw-np-bDisc {
+  position: absolute; left: 24px; top: 30px; width: 150px; height: 150px; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -24px 36px -18px rgba(0, 0, 0, 0.6),
+    0 18px 30px -10px rgba(0, 0, 0, 0.7);
+}
+.pw-np-bSquare {
+  position: absolute; right: 30px; bottom: 30px; width: 38px; height: 38px; border-radius: 12px;
+  background: var(--accent-button); box-shadow: var(--accent-button-shadow);
+}
+.pw-np-eq { position: absolute; left: 426px; top: 24px; width: 30px; height: 14px; }
+.pw-np-eqBar {
+  position: absolute; left: calc(var(--i) * 6px); bottom: 0; width: 3px; border-radius: 2px;
+  background: var(--accent); box-shadow: 0 0 8px rgba(0, 255, 178, 0.7);
+}
+.pw-np-title {
+  position: absolute; left: 300px; top: 70px;
+  font-size: 28px; font-weight: 500; letter-spacing: -0.025em;
+}
+.pw-np-artist { position: absolute; left: 301px; top: 106px; font-size: 15px; color: var(--muted); }
+.pw-np-progress {
+  position: absolute; left: 300px; top: 186px; width: 288px; height: 6px;
+  border-radius: var(--round); background: var(--track); box-shadow: var(--track-shadow); overflow: hidden;
+}
+.pw-np-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--round); background: var(--accent-fill);
+}
+.pw-np-knob {
+  position: absolute; top: 181px; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%;
+  background: #b8ffea; box-shadow: 0 0 0 3px rgba(0, 255, 178, 0.22), var(--glow-port);
+}
+.pw-np-time {
+  position: absolute; top: 202px;
+  font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: var(--muted);
+}
+.pw-np-elapsed { left: 300px; }
+.pw-np-length { left: 552px; }
+.pw-np-button {
+  position: absolute; top: 232px; width: 40px; height: 40px;
+  display: grid; place-items: center; color: var(--icon);
+}
+.pw-np-prev { left: 348px; }
+.pw-np-next { left: 504px; border-radius: 50%; }
+.pw-np-play {
+  position: absolute; left: 420px; top: 226px; width: 52px; height: 52px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent-button); box-shadow: var(--accent-button-shadow); color: var(--on-accent);
+}
+
+/* ---------- 3. Batch timer (focus-timer layout) ---------- */
+.pw-ft-dial { position: absolute; left: 48px; top: 56px; }
+.pw-ft-tick { stroke: var(--dotted); stroke-linecap: round; }
+.pw-ft-lit { stroke: var(--accent); filter: drop-shadow(0 0 3px rgba(0, 255, 178, 0.8)); }
+.pw-ft-digits {
+  position: absolute; left: 48px; top: 128px; width: 200px; text-align: center;
+  font-size: 42px; letter-spacing: -0.03em;
+}
+.pw-ft-caption {
+  position: absolute; left: 48px; top: 178px; width: 200px; text-align: center;
+  font-size: var(--small); color: var(--muted);
+}
+
+/* ---------- 4. Output (steps layout) ---------- */
+.pw-st-count {
+  position: absolute; left: 24px; top: 58px;
+  font-size: 54px; letter-spacing: -0.03em; line-height: 1;
+}
+.pw-st-goal { position: absolute; left: 27px; top: 118px; font-size: var(--small); color: var(--muted); }
+.pw-st-day { position: absolute; left: calc(26px + var(--i) * 35px); top: 0; }
+.pw-st-empty,
+.pw-st-bar {
+  position: absolute; left: 0; top: 166px; width: 22px; height: 90px; border-radius: 7px;
+}
+.pw-st-empty { background: var(--track); box-shadow: var(--track-shadow); }
+.pw-st-bar { background: var(--neutral-fill); transform-origin: bottom; transform: scaleY(0); }
+.pw-st-today { background: linear-gradient(0deg, #2fd1a1, #9dffe1); box-shadow: 0 0 18px rgba(0, 255, 178, 0.5); }
+.pw-st-letter {
+  position: absolute; left: 0; top: 264px; width: 22px; text-align: center;
+  font-family: var(--font-mono); font-weight: 500; font-size: var(--tiny); color: var(--muted);
+}
+.pw-st-todayLetter { color: var(--ink); }
+
+/* ---------- 5. Machine load (batteries layout) ---------- */
+.pw-bt-row { position: absolute; left: 0; right: 0; top: calc(70px + var(--i) * 72px); }
+.pw-bt-well {
+  position: absolute; left: 24px; top: 0; width: 36px; height: 36px; border-radius: 11px;
+  background: var(--wash); box-shadow: var(--wash-shadow); color: var(--icon);
+  display: grid; place-items: center;
+}
+.pw-bt-name { position: absolute; left: 72px; top: 1px; font-size: 14.5px; }
+.pw-bt-level {
+  position: absolute; right: var(--pad); top: 2px;
+  font-family: var(--font-mono); font-weight: 500; font-size: 12.5px; color: var(--count);
+}
+.pw-bt-bar {
+  position: absolute; left: 72px; top: 26px; width: 198px; height: 8px;
+  border-radius: var(--round); background: var(--track); box-shadow: var(--track-shadow); overflow: hidden;
+}
+.pw-bt-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--round); background: var(--neutral-fill);
+}
+.pw-bt-charging { background: var(--accent-fill); overflow: hidden; }
+.pw-bt-shimmer {
+  position: absolute; top: 0; bottom: 0; width: 40px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+}
+.pw-bt-bolt {
+  position: absolute; left: 128px; top: 2px; color: var(--accent);
+  filter: drop-shadow(0 0 5px rgba(0, 255, 178, 0.8));
+}
+
+/* ---------- 6. Schedule (calendar layout) ---------- */
+.pw-cal-day {
+  position: absolute; left: 20px; top: 64px;
+  font-size: 150px; letter-spacing: -7px; line-height: 1;
+}
+.pw-cal-month { position: absolute; left: 28px; top: 222px; font-size: 17px; }
+.pw-cal-summary { position: absolute; left: 28px; top: 246px; font-size: var(--small); color: var(--muted); }
+.pw-cal-divider {
+  position: absolute; left: 262px; top: 28px; bottom: 28px; width: 1px; background: var(--line);
+}
+.pw-cal-list { position: absolute; left: 290px; top: 34px; width: 310px; height: 232px; overflow: hidden; }
+.pw-cal-row {
+  position: absolute; left: 0; right: 14px; height: 56px;
+  display: flex; align-items: center; gap: 14px;
+}
+.pw-cal-time { font: 500 12px var(--font-mono); color: var(--muted); width: 46px; flex: none; }
+.pw-cal-marker {
+  width: 3px; height: 30px; border-radius: 2px; background: var(--marker); flex: none;
+}
+.pw-cal-next .pw-cal-marker {
+  background: var(--accent-core);
+  box-shadow: 0 0 3px rgba(0, 255, 178, 0.8), 0 0 12px 2px rgba(0, 255, 178, 0.45);
+}
+.pw-cal-title { font-size: 15.5px; }
+.pw-cal-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.pw-cal-chip {
+  position: absolute; right: 14px;
+  font: 500 11px var(--font-mono);
+  padding: 6px 10px; border-radius: 10px;
+  background: linear-gradient(180deg, #8dffdc, #2fd1a1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 20px rgba(0, 255, 178, 0.5);
+  color: #06241c;
+}
+
+/* ---------- 7. Auto mode (focus-mode layout) ---------- */
+.pw-fm-face { position: absolute; inset: 0; color: var(--ink); }
+.pw-fm-on { color: #f2f4f3; }
+.pw-fm-dark {
+  position: absolute; inset: 0; border-radius: var(--tile-radius);
+  background: linear-gradient(160deg, rgba(150, 255, 225, 0.62), rgba(40, 190, 150, 0.5) 46%, rgba(16, 110, 89, 0.55));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 50px rgba(160, 255, 232, 0.35),
+    inset 0 -40px 60px -30px rgba(0, 50, 37, 0.6), 0 0 80px rgba(0, 255, 178, 0.35);
+  opacity: 0;
+}
+.pw-fm-on .pw-label { color: rgba(242, 244, 243, 0.78); }
+.pw-fm-well {
+  position: absolute; left: 24px; top: 70px; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--wash); box-shadow: var(--wash-shadow); color: var(--icon);
+  display: grid; place-items: center;
+}
+.pw-fm-on .pw-fm-well {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.08));
+  color: #f2f4f3;
+}
+.pw-fm-state { position: absolute; left: 26px; top: 160px; font-size: 30px; letter-spacing: -0.025em; }
+.pw-fm-caption { position: absolute; left: 27px; top: 200px; font-size: var(--small); color: var(--muted); }
+.pw-fm-on .pw-fm-caption { color: rgba(242, 244, 243, 0.78); }
+.pw-fm-toggle {
+  position: absolute; left: 26px; top: 238px; width: 60px; height: 34px;
+  border-radius: var(--round); background: var(--track); box-shadow: var(--track-shadow);
+}
+.pw-fm-on .pw-fm-toggle {
+  background: linear-gradient(180deg, #d6fff2, #7dffd6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 24px rgba(184, 255, 234, 0.6);
+}
+.pw-fm-knob {
+  position: absolute; left: 3px; top: 3px; width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(180deg, #f2f4f3, #b5b9b6);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+.pw-fm-on .pw-fm-knob {
+  background: #062118;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(0, 60, 40, 0.5);
+}

@@ -4,8 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Products — Shree Achyutam</title>
+<meta name="description" content="Products built by Shree Achyutam: manufacturing ERP, Ghost Jobs detector, CBM calculator, and Documenso-powered e-signature.">
+<meta name="theme-color" content="#060A0F">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shreeachyutam.in/products/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shree Achyutam">
+<meta property="og:title" content="Products — Shree Achyutam">
+<meta property="og:description" content="Software shipped by Shree Achyutam: ERP, Ghost Jobs, CBM Calculator, and Sign.">
+<meta property="og:url" content="https://shreeachyutam.in/products/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Products — Shree Achyutam">
+<meta name="twitter:description" content="Software shipped by Shree Achyutam: ERP, Ghost Jobs, CBM Calculator, and Sign.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#rebrand-loader{display:none!important}</style></noscript>
+<script>
+  try {
+    if (sessionStorage.getItem('sa-loader-seen') === '1') document.documentElement.classList.add('loader-skip');
+    else sessionStorage.setItem('sa-loader-seen', '1');
+  } catch (e) {}
+</script>
 <style>
   :root {
     --hex: #00FFB2;
@@ -14,12 +35,14 @@
     --dark2: #0C1219;
     --dark3: #121C27;
     --steel: #1E2D3D;
-    --muted: #4A6075;
+    --muted: #8098AC;
     --text: #C8D8E8;
     --white: #EEF4FA;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { cursor: url("/assets/cursor.png") 2 1, auto; }
 
   body {
     background: var(--dark);
@@ -61,7 +84,6 @@
     color: var(--muted); text-decoration: none;
     transition: color .2s;
   }
-  .nav-back:hover { color: var(--hex); }
 
   main {
     position: relative; z-index: 10;
@@ -171,7 +193,7 @@
   /* Offline state while product servers are down */
   .detail-launch.is-offline {
     color: var(--muted); background: var(--dark3);
-    border: 1px solid var(--steel); cursor: default;
+    border: 1px solid var(--steel); cursor: inherit;
   }
   .detail-launch.is-offline:hover { transform: none; box-shadow: none; }
   .detail-launch.is-offline .launch-arrow { display: none; }
@@ -207,6 +229,8 @@
     transition: opacity .7s ease, transform .7s ease;
   }
   .reveal.visible { opacity: 1; transform: translateY(0); }
+  html.loader-skip #rebrand-loader { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto;} *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;} .reveal{opacity:1 !important;transform:none !important;} #rebrand-loader{display:none !important;} }
 
   /* REBRAND LOADER */
   #rebrand-loader {
@@ -271,61 +295,7 @@
     to { opacity: 1; }
   }
 
-  footer {
-    position: relative; z-index: 1100;
-    border-top: 1px solid var(--steel);
-    padding: 2.5rem 5vw 1.5rem;
-  }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 2fr;
-    gap: 2rem;
-    margin-bottom: 1.5rem;
-    align-items: start;
-  }
-  .footer-logo {
-    font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem;
-    letter-spacing: .12em; color: var(--white);
-    margin-bottom: .35rem;
-  }
-  .footer-logo span { color: var(--hex); }
-  .footer-tagline {
-    font-family: 'DM Mono', monospace; font-size: .65rem;
-    letter-spacing: .08em; color: var(--muted);
-  }
-  .footer-heading {
-    font-family: 'Bebas Neue', sans-serif; font-size: .75rem;
-    letter-spacing: .15em; color: var(--white);
-    margin-bottom: .6rem;
-  }
-  .footer-nav, .footer-contact {
-    display: flex; flex-direction: column; gap: .4rem;
-  }
-  .footer-nav a, .footer-contact a {
-    font-family: 'DM Mono', monospace; font-size: .65rem;
-    letter-spacing: .06em; color: var(--muted); text-decoration: none;
-    transition: color .2s;
-  }
-  .footer-nav a:hover, .footer-contact a:hover { color: var(--hex); }
-  .footer-contact-wrap {
-    display: flex;
-    gap: 1.25rem;
-    align-items: start;
-  }
-  .footer-map { flex: 1; min-width: 0; }
-  .footer-map iframe { width: 100%; height: 140px; }
-  .footer-bottom {
-    border-top: 1px solid var(--steel);
-    padding-top: 1rem;
-    text-align: center;
-  }
-  .footer-copy {
-    font-family: 'DM Mono', monospace; font-size: .6rem;
-    letter-spacing: .1em; color: var(--muted);
-  }
   @media (max-width: 700px) {
-    .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-    .footer-contact-wrap { flex-direction: column; }
     .product-detail { padding: 2rem; }
   }
   @media (max-width: 600px) {
@@ -343,20 +313,103 @@
       width: min(280px, 70vw);
     }
   }
+  /* ------------------------------------------------------------------ *
+   * PAGE BACKGROUND — the glowing circuit photo (Pexels 30547568),
+   * tinted the site green and kept dim behind everything.
+   * ------------------------------------------------------------------ */
+  .page-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  }
+  .page-bg::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("/assets/images/bg/circuit.webp") center top / cover no-repeat;
+    filter: grayscale(1) sepia(1) hue-rotate(118deg) saturate(2.2) brightness(.55);
+    opacity: .3;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * HERO — intro text on the left, a vertical stack of product cards on
+   * the right that rolls upward every few seconds.
+   * ------------------------------------------------------------------ */
+  .products-hero {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: center; margin-bottom: 4.5rem;
+  }
+  .products-hero .intro { margin-bottom: 0; }
+  .pstack { position: relative; height: 500px; }
+  .pcard {
+    position: absolute; left: 0; right: 0; top: 50%;
+    height: 250px; margin-top: -125px;
+    display: flex; flex-direction: column;
+    padding: 2rem; overflow: hidden;
+    text-align: left; font: inherit; color: inherit;
+    background: linear-gradient(150deg, var(--dark3), var(--dark2) 60%);
+    border: 1px solid var(--steel);
+    box-shadow: 0 30px 60px -25px rgba(0,0,0,.95);
+    cursor: pointer;
+    transition: transform .8s cubic-bezier(.65,0,.35,1), opacity .8s ease, filter .8s ease,
+      border-color .4s ease, box-shadow .4s ease;
+  }
+  .pcard:focus-visible { outline: 2px solid var(--hex); outline-offset: 3px; }
+  /* Positions in the stack, set by the script: 0 front, -1 above, 1 below, 2 hidden behind */
+  .pcard[data-pos="0"] {
+    transform: none; opacity: 1; z-index: 3;
+    border-color: rgba(0,255,178,.5);
+    box-shadow: 0 30px 60px -25px rgba(0,0,0,.95), 0 0 50px -15px rgba(0,255,178,.35);
+  }
+  .pcard[data-pos="-1"] { transform: translateY(-58%) scale(.84); opacity: .55; filter: brightness(.65); z-index: 2; }
+  .pcard[data-pos="1"]  { transform: translateY(58%) scale(.84);  opacity: .55; filter: brightness(.65); z-index: 2; }
+  .pcard[data-pos="2"]  { transform: scale(.7); opacity: 0; z-index: 1; pointer-events: none; }
+  .pcard[data-pos="-1"]:hover, .pcard[data-pos="1"]:hover { filter: brightness(.85); }
+
+  .pcard-head { display: flex; align-items: center; gap: .9rem; margin-bottom: 1rem; }
+  .pcard-head svg { width: 34px; height: 34px; color: var(--hex); flex: none; }
+  .pcard-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; line-height: 1;
+    letter-spacing: .03em; color: var(--white);
+  }
+  .pcard .product-tag { margin-left: auto; }
+  .pcard-desc { font-size: .92rem; line-height: 1.65; color: var(--text); font-weight: 300; max-width: 78%; }
+  .pcard-more {
+    margin-top: auto;
+    font-family: 'DM Mono', monospace; font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--hex);
+  }
+  /* A large faded copy of the icon, like the photo on the reference cards */
+  .pcard-art {
+    position: absolute; right: -28px; bottom: -28px;
+    width: 170px; height: 170px; color: var(--hex); opacity: .1;
+    pointer-events: none;
+  }
+  .pcard[data-pos="0"] .pcard-art { opacity: .16; }
+
+  @media (max-width: 860px) {
+    .products-hero { grid-template-columns: 1fr; gap: 2rem; }
+    .pstack { height: 440px; }
+    .pcard { height: 230px; margin-top: -115px; padding: 1.6rem; }
+    .pcard-desc { max-width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pcard { transition: none; }
+  }
 </style>
+<link rel="stylesheet" href="/src/css/footer.css?v=3">
 </head>
-<div id="rebrand-loader">
+<body>
+
+<div id="rebrand-loader" aria-hidden="true">
   <div class="rebrand-content">
     <div class="old-brand">HyperHex<span>Solutions</span></div>
     <div class="rebrand-arrow">→</div>
     <div class="new-brand">Shree<span>Achyutam</span></div>
   </div>
-  <div class="rebrand-progress"><div class="rebrand-bar"></div></div>
+  <div class="rebrand-progress" aria-hidden="true"><div class="rebrand-bar"></div></div>
   <div class="rebrand-tagline">Custom Software for Manufacturing</div>
 </div>
 
-<body>
-
+<div class="page-bg" aria-hidden="true"></div>
 <div class="hex-bg">
   <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
     <defs>
@@ -370,15 +423,45 @@
 
 <nav>
   <a href="/" class="logo">Shree <span>Achyutam</span></a>
-  <a href="/" class="nav-back">← Back to Site</a>
+  <a href="/" class="nav-back">&larr; Back to Site</a>
 </nav>
 
 <main>
-  <p class="hero-tag reveal">Our Products</p>
-  <h1 class="reveal"><span data-online-text="Live tools." data-offline-text="Tools we shipped.">Tools we shipped.</span><br>Shipped by Shree Achyutam.</h1>
-  <p class="intro reveal" style="transition-delay:.1s" data-online-text="Software we've shipped and run ourselves — production-ready, deployed, and live right now. No sales pitch, no demos. Just click and try them." data-offline-text="Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.">
-    Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.
-  </p>
+  <div class="products-hero">
+    <div class="ph-text">
+    <p class="hero-tag reveal">Our Products</p>
+    <h1 class="reveal"><span data-online-text="Live tools, ready to use." data-offline-text="Tools we've shipped.">Tools we've shipped.</span></h1>
+    <p class="intro reveal" style="transition-delay:.1s" data-online-text="Software we've shipped and run ourselves — production-ready, deployed, and live right now. No sales pitch, no demos. Just click and try them." data-offline-text="Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.">
+      Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.
+    </p>
+    </div>
+    <div class="pstack reveal" id="pstack" style="transition-delay:.15s" aria-label="Our products">
+      <button type="button" class="pcard" data-target="erp" aria-label="ERP: view details">
+        <div class="pcard-head"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="2"/> <path d="M14 20h20M14 28h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/> <circle cx="36" cy="28" r="3" stroke="currentColor" stroke-width="2"/> </svg><span class="pcard-name">ERP</span><span class="product-tag">Enterprise</span></div>
+        <p class="pcard-desc">ERPNext-powered planning: inventory, procurement, production scheduling, finance and HR in one system.</p>
+        <span class="pcard-more">View details ↓</span>
+        <svg class="pcard-art" aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="2"/> <path d="M14 20h20M14 28h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/> <circle cx="36" cy="28" r="3" stroke="currentColor" stroke-width="2"/> </svg>
+      </button>
+      <button type="button" class="pcard" data-target="ghostjobs" aria-label="Ghost Jobs: view details">
+        <div class="pcard-head"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M24 6C14 6 8 14 8 22v16l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3V22c0-8-6-16-16-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <circle cx="19" cy="20" r="2" fill="currentColor"/> <circle cx="29" cy="20" r="2" fill="currentColor"/> </svg><span class="pcard-name">Ghost Jobs</span><span class="product-tag">Beta</span></div>
+        <p class="pcard-desc">AI-powered detector that checks a job posting across 8 signals to tell you if it's real or a ghost listing.</p>
+        <span class="pcard-more">View details ↓</span>
+        <svg class="pcard-art" aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M24 6C14 6 8 14 8 22v16l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3V22c0-8-6-16-16-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <circle cx="19" cy="20" r="2" fill="currentColor"/> <circle cx="29" cy="20" r="2" fill="currentColor"/> </svg>
+      </button>
+      <button type="button" class="pcard" data-target="cbm" aria-label="CBM Calculator: view details">
+        <div class="pcard-head"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M24 5l16 9v20L24 43 8 34V14L24 5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M8 14l16 9 16-9M24 23v20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> </svg><span class="pcard-name">CBM Calculator</span><span class="product-tag">Free</span></div>
+        <p class="pcard-desc">Instant cubic metre and volume calculator for freight and shipping quotes, with no sign-up.</p>
+        <span class="pcard-more">View details ↓</span>
+        <svg class="pcard-art" aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M24 5l16 9v20L24 43 8 34V14L24 5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M8 14l16 9 16-9M24 23v20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> </svg>
+      </button>
+      <button type="button" class="pcard" data-target="sign" aria-label="Sign: view details">
+        <div class="pcard-head"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6 42l3-9 24-24 6 6L15 39l-9 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M30 12l6 6M24 20l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/> </svg><span class="pcard-name">Sign</span><span class="product-tag">E-Signature</span></div>
+        <p class="pcard-desc">Documenso-powered signing: send, sign and manage contracts and agreements in minutes.</p>
+        <span class="pcard-more">View details ↓</span>
+        <svg class="pcard-art" aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6 42l3-9 24-24 6 6L15 39l-9 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M30 12l6 6M24 20l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/> </svg>
+      </button>
+    </div>
+  </div>
 
   <!-- ERP -->
   <section class="product-detail reveal" id="erp">
@@ -582,42 +665,51 @@
   </section>
 </main>
 
-<footer>
-  <div class="footer-grid">
+<footer class="site-footer">
+  <div class="footer-top">
     <div class="footer-brand">
-      <div class="footer-logo">Shree <span>Achyutam</span></div>
-      <p class="footer-tagline">Custom Software for Manufacturing</p>
+      <a class="footer-logo" href="/">Shree <span>Achyutam</span></a>
+      <p class="footer-tagline">Custom software engineered for the factory floor — from ERPs and MES to industrial automation.</p>
+      <div class="footer-status"><i aria-hidden="true"></i> Available for new projects</div>
+      <p class="footer-location">Bilimora, Gujarat &middot; Global operations from Bengaluru</p>
     </div>
-    <div class="footer-nav">
+
+    <div class="footer-col">
       <h4 class="footer-heading">Navigate</h4>
-      <a href="/">Home</a>
       <a href="/#services">Services</a>
-      <a href="/#products">Products</a>
+      <a href="/#process">Process</a>
+      <a href="/#clients">Clients</a>
       <a href="/#contact">Contact</a>
     </div>
-    <div class="footer-contact-wrap">
-      <div class="footer-contact">
-        <h4 class="footer-heading">Contact</h4>
-        <a href="mailto:support@shreeachyutam.in">support@shreeachyutam.in</a>
-        <a href="tel:+918431999811">+91 84319 99811</a>
-        <a href="https://maps.app.goo.gl/VpMKi415DkS1MDdv6" target="_blank" rel="noopener">Bilimora, Navsari, Gujarat 396321</a>
-        <p class="footer-tagline" style="margin-top:.35rem">Global Operations from Bengaluru</p>
-      </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Explore</h4>
+      <a href="/products/">Products</a>
+      <a href="/partnership/">Request a Website</a>
+      <a href="/#about">About us</a>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4 class="footer-heading">Get in touch</h4>
+      <a class="footer-contact-link" href="mailto:support@shreeachyutam.in"><span class="icon" aria-hidden="true">&#9993;</span>support@shreeachyutam.in</a>
+      <a class="footer-contact-link" href="tel:+918431999811"><span class="icon" aria-hidden="true">&#9742;</span>+91 84319 99811</a>
       <div class="footer-map">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.0!2d72.985518!3d20.768691!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQ2JzA3LjMiTiA3MsKwNTknMDcuOCJF!5e0!3m2!1sen!2sin!4v1700000000000"
-          width="100%" height="140" style="border:0; border-radius:6px; filter:invert(90%) hue-rotate(180deg) brightness(1.1) contrast(0.9);"
-          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <iframe title="Shree Achyutam location on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.0!2d72.985518!3d20.768691!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQ2JzA3LjMiTiA3MsKwNTknMDcuOCJF!5e0!3m2!1sen!2sin!4v1700000000000" loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="100%" height="130"></iframe>
+        <span class="footer-map-caption">Bilimora, Navsari, Gujarat 396321</span>
       </div>
     </div>
   </div>
+
   <div class="footer-bottom">
     <p class="footer-copy">&copy; 2026 Shree Achyutam. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <span class="footer-bottom-note">Built for manufacturing</span>
+      <button class="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top &uarr;</button>
+    </div>
   </div>
 </footer>
 
-<script src="src/js/product-status.js"></script>
+<script src="/src/js/product-status.js?v=3"></script>
 <script>
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(entries => {
@@ -626,6 +718,55 @@
     });
   }, { threshold: .12 });
   reveals.forEach(el => observer.observe(el));
+</script>
+<script>
+  /* Vertical product stack: rolls upward every few seconds, pauses on hover/focus.
+     Front card → scroll to its details; a card above/below → bring it to the front. */
+  (function () {
+    const stack = document.getElementById('pstack');
+    if (!stack) return;
+    const cards = Array.from(stack.querySelectorAll('.pcard'));
+    const n = cards.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active = 0, timer = 0, paused = false;
+
+    function place() {
+      cards.forEach((card, i) => {
+        let pos = (i - active + n) % n;           // 0 front, 1 below, n-1 above, others hidden
+        if (pos === n - 1) pos = -1;
+        else if (pos > 1) pos = 2;
+        card.dataset.pos = pos;
+        card.tabIndex = pos === 2 ? -1 : 0;
+        card.setAttribute('aria-hidden', pos === 2 ? 'true' : 'false');
+      });
+    }
+    function next() { active = (active + 1) % n; place(); }
+    function start() {
+      clearInterval(timer);
+      if (!reduce.matches && !paused) timer = setInterval(next, 3000);
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        if (card.dataset.pos === '0') {
+          const target = document.getElementById(card.dataset.target);
+          if (target) target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+        } else {
+          active = i; place(); start();
+        }
+      });
+    });
+    const pause = (v) => () => { paused = v; v ? clearInterval(timer) : start(); };
+    stack.addEventListener('mouseenter', pause(true));
+    stack.addEventListener('mouseleave', pause(false));
+    stack.addEventListener('focusin', pause(true));
+    stack.addEventListener('focusout', pause(false));
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
+    reduce.addEventListener('change', start);
+
+    place();
+    start();
+  })();
 </script>
 </body>
 </html>

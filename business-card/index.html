@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shree Achyutam - Business Card</title>
+  <meta name="description" content="Contact details and services for Shree Achyutam, custom software for manufacturing.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600&display=swap');
 
     :root {
       --hex: #00FFB2;
@@ -13,12 +16,14 @@
       --dark: #060A0F;
       --dark2: #0C1219;
       --steel: #1E2D3D;
-      --muted: #4A6075;
+      --muted: #8098AC;
       --text: #C8D8E8;
       --white: #EEF4FA;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { cursor: url("/assets/cursor.png") 2 1, auto; }
 
     body {
       background: var(--dark);
@@ -156,7 +161,11 @@
       position: fixed; inset: 0; z-index: 10000;
       background: var(--dark); display: flex;
       flex-direction: column; align-items: center; justify-content: center;
-      animation: loaderFadeOut .4s 1.8s forwards;
+      animation: loaderFadeOut .4s 1.5s forwards;
+  }
+  html.loader-skip #rebrand-loader { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;transition-duration:.001ms !important;} #rebrand-loader{display:none !important;} }
+  @media (min-width: 1px) {
     }
     @keyframes loaderFadeOut {
       to { opacity: 0; pointer-events: none; transform: scale(1.02); }
@@ -238,18 +247,25 @@
       }
     }
   </style>
+<script>
+  try {
+    if (sessionStorage.getItem('sa-loader-seen') === '1') document.documentElement.classList.add('loader-skip');
+    else sessionStorage.setItem('sa-loader-seen', '1');
+  } catch (e) {}
+</script>
 </head>
+<body>
+
 <div id="rebrand-loader">
-  <div class="rebrand-content">
+  <div class="rebrand-content" aria-hidden="true">
     <div class="old-brand">HyperHex<span>Solutions</span></div>
     <div class="rebrand-arrow">→</div>
     <div class="new-brand">Shree<span>Achyutam</span></div>
   </div>
-  <div class="rebrand-progress"><div class="rebrand-bar"></div></div>
+  <div class="rebrand-progress" aria-hidden="true"><div class="rebrand-bar"></div></div>
   <div class="rebrand-tagline">Custom Software for Manufacturing</div>
 </div>
 
-<body>
   <div class="card-container">
     <!-- Front Side -->
     <div class="business-card front">

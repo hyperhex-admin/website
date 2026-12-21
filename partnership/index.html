@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Website — Shree Achyutam</title>
+<meta name="description" content="Tell Shree Achyutam about your website project — business websites, redesigns and online catalogs for manufacturers.">
+<meta name="theme-color" content="#060A0F">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shreeachyutam.in/partnership/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shree Achyutam">
+<meta property="og:title" content="Request a Website — Shree Achyutam">
+<meta property="og:description" content="Tell us about your website project and get a practical plan for design, build and launch.">
+<meta property="og:url" content="https://shreeachyutam.in/partnership/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Request a Website — Shree Achyutam">
+<meta name="twitter:description" content="Tell us about your website project and get a practical plan for design, build and launch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#rebrand-loader{display:none!important}</style></noscript>
+<script>
+  try {
+    if (sessionStorage.getItem('sa-loader-seen') === '1') document.documentElement.classList.add('loader-skip');
+    else sessionStorage.setItem('sa-loader-seen', '1');
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --hex: #00FFB2;
+    --hex-dim: #00c887;
+    --dark: #060A0F;
+    --dark2: #0C1219;
+    --dark3: #121C27;
+    --steel: #1E2D3D;
+    --muted: #8098AC;
+    --text: #C8D8E8;
+    --white: #EEF4FA;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; cursor: url("/assets/cursor.png") 2 1, auto; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: .6;
+  }
+
+  .hex-bg {
+    position: fixed; inset: 0; overflow: hidden; z-index: 0;
+    opacity: .08;
+  }
+  .hex-bg svg { width: 100%; height: 100%; }
+
+  nav {
+    position: relative; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5vw;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: .12em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--hex); }
+  .nav-back {
+    font-family: 'DM Mono', monospace; font-size: .75rem;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-back:hover { color: var(--hex); }
+
+  main {
+    position: relative; z-index: 10;
+    flex: 1;
+    padding: 4rem 5vw 8rem;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace; font-size: .7rem;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--hex); margin-bottom: 1rem;
+  }
+  .hero-tag::before { content: '// '; opacity: .5; }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: .95; color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro {
+    font-size: 1.05rem; line-height: 1.7; color: var(--text);
+    font-weight: 300; margin-bottom: 3rem;
+  }
+
+  .perks {
+    display: grid; gap: 1rem; margin-bottom: 3rem;
+  }
+  .perk {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem; border: 1px solid var(--steel);
+    background: var(--dark2);
+    cursor: inherit;
+    transition: border-color .2s, background .2s;
+    position: relative;
+  }
+  .perk:hover {
+    border-color: var(--hex-dim);
+  }
+  .perk.selected {
+    border-color: var(--hex);
+    background: var(--dark3);
+  }
+  .perk-icon {
+    color: var(--hex); font-size: 1.2rem; flex-shrink: 0;
+    margin-top: .1rem;
+  }
+
+  .perk h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
+    color: var(--white); margin-bottom: .3rem;
+  }
+  .perk p { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+  .perk input[type="radio"] {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,1px,1px); white-space: nowrap; border: 0;
+  }
+  .perk:focus-within { border-color: var(--hex); outline: 1px solid var(--hex); outline-offset: 2px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: .7rem;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--hex); margin-bottom: 1.5rem;
+  }
+  .section-label::before { content: '[ '; }
+  .section-label::after { content: ' ]'; }
+
+  .form-field {
+    display: flex; flex-direction: column; gap: .4rem;
+    margin-bottom: 1rem;
+  }
+  .form-label {
+    font-family: 'DM Mono', monospace; font-size: .65rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-input, .form-textarea, .form-select {
+    background: var(--dark2); border: 1px solid var(--steel);
+    color: var(--white); padding: .75rem 1rem;
+    font-family: 'DM Mono', monospace; font-size: .8rem;
+    outline: none; transition: border-color .2s;
+    width: 100%;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--hex);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+  .form-textarea { min-height: 100px; resize: vertical; }
+  .form-select { appearance: none; cursor: inherit; }
+  .form-select option { background: var(--dark2); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+  .form-submit {
+    width: 100%; margin-top: 1rem;
+    font-family: 'DM Mono', monospace; font-size: .8rem;
+    letter-spacing: .1em; text-transform: uppercase;
+    background: var(--hex); color: var(--dark);
+    border: none; padding: .85rem 2.2rem;
+    cursor: inherit; font-weight: 500;
+    transition: transform .15s, box-shadow .15s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0,255,178,.3);
+  }
+
+  .success-overlay { position: fixed; inset: 0; background: rgba(6,10,15,.85); z-index: 1000; display: none; }
+  .success-modal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    background: var(--dark2); border: 1px solid var(--hex);
+    padding: 2.5rem 3rem; text-align: center; z-index: 1001;
+    max-width: 400px; width: 90%;
+  }
+  .success-modal h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    color: var(--hex); margin-bottom: .8rem;
+  }
+  .success-modal p { font-size: .9rem; color: var(--text); line-height: 1.6; }
+  .close-btn {
+    position: absolute; top: 1rem; right: 1.2rem;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.4rem; cursor: inherit;
+  }
+  .close-btn:hover { color: var(--hex); }
+  .form-status { min-height:1.2em; margin-top:1rem; font-family:'DM Mono',monospace; font-size:.7rem; color:var(--muted); }
+  .form-status.error { color:#ff8f8f; }
+
+  /* REBRAND LOADER */
+  #rebrand-loader {
+    position: fixed; inset: 0; z-index: 10000;
+    background: var(--dark); display: flex;
+    flex-direction: column; align-items: center; justify-content: center;
+    animation: loaderFadeOut .4s 1.8s forwards;
+  }
+  @keyframes loaderFadeOut {
+    to { opacity: 0; pointer-events: none; transform: scale(1.02); }
+  }
+  html.loader-skip #rebrand-loader { display: none !important; }
+  .rebrand-content {
+    display: flex; align-items: center; gap: 2.5rem;
+    margin-bottom: 3rem;
+  }
+  .old-brand, .new-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; letter-spacing: .1em;
+    color: var(--white); opacity: 0;
+    animation: brandReveal .5s ease forwards;
+  }
+  .old-brand { animation-delay: .15s; }
+  .new-brand { animation-delay: 1s; }
+  .old-brand span, .new-brand span { color: var(--hex); }
+  .rebrand-arrow {
+    font-size: 2rem; color: var(--hex);
+    opacity: 0; animation: arrowSlide .4s .6s forwards;
+  }
+  @keyframes brandReveal {
+    0% { opacity: 0; transform: translateY(20px); filter: blur(8px); }
+    60% { opacity: 1; transform: translateY(-5px); filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes arrowSlide {
+    0% { opacity: 0; transform: translateX(-30px) scale(0.5); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  .rebrand-progress {
+    width: 280px; height: 2px; background: var(--steel);
+    border-radius: 1px; overflow: hidden;
+  }
+  .rebrand-bar {
+    height: 100%; width: 0; background: var(--hex);
+    box-shadow: 0 0 20px var(--hex);
+    animation: loadProgress 1s ease-in-out 1.2s forwards;
+  }
+  @keyframes loadProgress {
+    0% { width: 0; }
+    20% { width: 30%; }
+    50% { width: 60%; }
+    80% { width: 85%; }
+    100% { width: 100%; }
+  }
+  .rebrand-tagline {
+    margin-top: 2rem;
+    font-family: 'DM Mono', monospace; font-size: .75rem;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--muted); opacity: 0;
+    animation: taglineFade .3s 1.6s forwards;
+  }
+  @keyframes taglineFade {
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 600px) {
+    #rebrand-loader .rebrand-content {
+      flex-direction: column; gap: .75rem;
+    }
+    #rebrand-loader .rebrand-arrow {
+      rotate: 90deg;
+    }
+    #rebrand-loader .old-brand,
+    #rebrand-loader .new-brand {
+      font-size: 1.8rem;
+    }
+    #rebrand-loader .rebrand-progress {
+      width: min(280px, 70vw);
+    }
+  }
+  @media (max-width: 700px) {
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    #rebrand-loader { display: none !important; }
+  }
+
+  /* ================================================================== *
+   * BACKGROUND + ANIMATIONS
+   * Everything only animates opacity / transform / colour, so layout
+   * never shifts. Reduced motion switches all of it off (bottom).
+   * ================================================================== */
+
+  /* Robot-arm photo (Pexels 8438865), tinted green, on the right; drifts slowly */
+  .page-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 75%);
+    mask-image: linear-gradient(to right, transparent 25%, #000 75%);
+  }
+  .page-bg::before {
+    content: ''; position: absolute; inset: -4%;
+    background: url("/assets/images/bg/robot-arm.webp") right 2% center / min(62vw, 980px) auto no-repeat;
+    filter: grayscale(1) sepia(1) hue-rotate(118deg) saturate(2.2) brightness(.6);
+    opacity: .4;
+    animation: bgDrift 28s ease-in-out infinite alternate;
+  }
+  @keyframes bgDrift { to { transform: scale(1.07) translate(-1.5%, 1%); } }
+  @media (max-width: 900px) { .page-bg::before { opacity: .18; } }
+
+  /* Entrance: each block slides up in turn, after the intro loader on a first visit */
+  :root { --wait: 2s; }
+  html.loader-skip { --wait: 0s; }
+  .enter {
+    animation: enterUp .8s cubic-bezier(.2,.8,.2,1) backwards;  /* backwards: once done, normal styles (hover) take over */
+    animation-delay: calc(var(--wait) + var(--e, 0s));
+  }
+  @keyframes enterUp { from { opacity: 0; transform: translateY(24px); } }
+
+  /* Headline: a light sweeps across "website." */
+  .h1-accent {
+    background: linear-gradient(100deg, var(--hex) 0 40%, #e2fff6 50%, var(--hex) 60% 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: textShine 4.5s ease-in-out infinite;
+  }
+  @keyframes textShine { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
+
+  /* Option cards: slide on hover, icon turns; selected → icon spins, tick pops, light circles the border */
+  .perk { transition: border-color .25s, background .25s, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+  .perk:hover { transform: translateX(6px); }
+  .perk-icon { display: inline-block; transition: transform .7s cubic-bezier(.2,.8,.2,1), text-shadow .3s; }
+  .perk:hover .perk-icon { transform: rotate(60deg); }
+  .perk.selected { box-shadow: 0 0 34px -12px rgba(0,255,178,.5); }
+  .perk.selected .perk-icon { transform: rotate(360deg) scale(1.15); text-shadow: 0 0 12px var(--hex); }
+  .perk::before {
+    content: '✓'; position: absolute; top: .9rem; right: 1rem;
+    width: 1.4rem; height: 1.4rem; display: grid; place-items: center;
+    font-size: .75rem; font-weight: 600; color: var(--dark); background: var(--hex);
+    border-radius: 50%;
+    transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1);
+  }
+  .perk.selected::before { transform: scale(1); }
+  @property --ring-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .perk::after {
+    content: ''; position: absolute; inset: -1px; padding: 2px; pointer-events: none;
+    background: conic-gradient(from var(--ring-a), transparent 0deg 200deg,
+      rgba(0,255,178,.3) 285deg, var(--hex) 335deg, #e2fff6 352deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; transition: opacity .3s;
+    animation: ringSpin 3.5s linear infinite;
+  }
+  .perk.selected::after { opacity: 1; }
+  @keyframes ringSpin { to { --ring-a: 360deg; } }
+
+  /* Fields: green glow + label on focus; a correctly filled field keeps a green edge */
+  .form-label { transition: color .25s, letter-spacing .25s; }
+  .form-field:focus-within .form-label { color: var(--hex); letter-spacing: .16em; }
+  .form-input, .form-textarea, .form-select { transition: border-color .25s, box-shadow .25s, background .25s; }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    background: var(--dark3);
+    box-shadow: 0 0 0 3px rgba(0,255,178,.12), 0 10px 30px -14px rgba(0,255,178,.5);
+  }
+  .form-input:not(:placeholder-shown):valid,
+  .form-textarea:not(:placeholder-shown):valid,
+  .form-select:valid { border-color: rgba(0,255,178,.45); }
+
+  /* Brief progress: fills as the form is completed (script below) */
+  .brief-progress {
+    display: flex; align-items: center; gap: .8rem; margin-top: 1.4rem;
+    font-family: 'DM Mono', monospace; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .bp-track { flex: 1; height: 4px; background: var(--steel); overflow: hidden; }
+  .bp-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--hex-dim), var(--hex));
+    box-shadow: 0 0 10px rgba(0,255,178,.8);
+    transition: width .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .brief-progress.done { color: var(--hex); }
+
+  /* Submit: a band of light sweeps across every few seconds */
+  .form-submit { position: relative; overflow: hidden; }
+  .form-submit::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+    animation: btnShine 3.8s ease-in-out 1.5s infinite;
+    pointer-events: none;
+  }
+  @keyframes btnShine { 0% { left: -60%; } 40%, 100% { left: 130%; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter, .h1-accent, .page-bg::before, .perk::after, .form-submit::after { animation: none !important; }
+    .perk, .perk-icon, .perk::before, .bp-fill { transition: none !important; }
+    .perk:hover { transform: none; }
+  }
+
+  /* ---------- Typing headline ---------- */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  /* Its own line, with a fixed height, so typing never moves anything below it */
+  .h1-accent { display: block; min-height: .95em; }
+  .h1-type::after {
+    content: ''; display: inline-block;
+    width: .06em; height: .78em; margin-left: .08em; vertical-align: -.02em;
+    background: var(--hex); box-shadow: 0 0 10px var(--hex);
+    animation: caretBlink 1s steps(1) infinite;
+  }
+  @keyframes caretBlink { 50% { opacity: 0; } }
+
+  /* ---------- Celebration on send ---------- */
+  .success-check { width: 64px; height: 64px; margin: 0 auto 1rem; display: block; }
+  .success-check circle {
+    fill: none; stroke: var(--hex); stroke-width: 2.5;
+    stroke-dasharray: 160; stroke-dashoffset: 160;
+    filter: drop-shadow(0 0 6px rgba(0,255,178,.7));
+  }
+  .success-check path {
+    fill: none; stroke: var(--hex); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 40; stroke-dashoffset: 40;
+  }
+  .success-modal.celebrate { animation: modalPop .5s cubic-bezier(.3,1.5,.5,1); }
+  .success-modal.celebrate .success-check circle { animation: drawStroke .6s ease-out .1s forwards; }
+  .success-modal.celebrate .success-check path   { animation: drawStroke .35s ease-out .6s forwards; }
+  @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+  @keyframes modalPop { from { transform: translate(-50%,-50%) scale(.8); opacity: 0; } }
+  .confetti { position: fixed; inset: 0; z-index: 1002; pointer-events: none; overflow: hidden; }
+  .confetti i {
+    position: absolute; left: 50%; top: 50%;
+    width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2);
+    background: var(--c);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);   /* hexagon */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .h1-type::after { animation: none; }
+    .success-modal.celebrate { animation: none; }
+    .success-modal.celebrate .success-check circle,
+    .success-modal.celebrate .success-check path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>
+<link rel="stylesheet" href="/src/css/footer.css?v=3">
+</head>
+<body>
+
+<div id="rebrand-loader" aria-hidden="true">
+  <div class="rebrand-content">
+    <div class="old-brand">HyperHex<span>Solutions</span></div>
+    <div class="rebrand-arrow" aria-hidden="true">→</div>
+    <div class="new-brand">Shree<span>Achyutam</span></div>
+  </div>
+  <div class="rebrand-progress" aria-hidden="true"><div class="rebrand-bar"></div></div>
+  <div class="rebrand-tagline">Custom Software for Manufacturing</div>
+</div>
+
+
+<div class="page-bg" aria-hidden="true"></div>
+<div class="hex-bg">
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs>
+      <pattern id="hexPattern" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
+        <polygon points="30,2 58,17 58,35 30,50 2,35 2,17" fill="none" stroke="#00FFB2" stroke-width=".6"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#hexPattern)"/>
+  </svg>
+</div>
+
+<nav>
+  <a href="/" class="logo">Shree <span>Achyutam</span></a>
+  <a href="/" class="nav-back">← Back to Site</a>
+</nav>
+
+<main>
+  <p class="hero-tag enter">Website Projects</p>
+  <h1 class="enter" style="--e:.1s">Let's build your <span class="sr-only">website.</span><span class="h1-accent" aria-hidden="true"><span class="h1-type">website.</span></span></h1>
+  <p class="intro enter" style="--e:.2s">
+    Need a website that clearly explains what your factory does? Tell us about your business, your products and the customers you want to reach — we'll come back with a practical plan for design, build and launch.
+  </p>
+
+  <p class="section-label enter" style="--e:.3s">What do you need?</p>
+  <div class="perks">
+    <label class="perk enter" data-value="new" style="--e:.38s">
+      <input type="radio" name="websiteType" value="new">
+      <span class="perk-icon">⬡</span>
+      <div>
+        <h3>New Website</h3>
+        <p>A fresh site that explains your products, processes and capabilities to the right buyers.</p>
+      </div>
+    </label>
+    <label class="perk enter" data-value="redesign" style="--e:.46s">
+      <input type="radio" name="websiteType" value="redesign">
+      <span class="perk-icon">⬡</span>
+      <div>
+        <h3>Website Redesign</h3>
+        <p>Modernize an outdated site with clearer content, faster loading and a mobile-first layout.</p>
+      </div>
+    </label>
+    <label class="perk enter" data-value="catalog" style="--e:.54s">
+      <input type="radio" name="websiteType" value="catalog">
+      <span class="perk-icon">⬡</span>
+      <div>
+        <h3>Catalog &amp; E-commerce</h3>
+        <p>Product catalogs, quote requests and online ordering built for manufacturers.</p>
+      </div>
+    </label>
+  </div>
+
+  <p class="section-label enter" style="--e:.62s">Tell us about your website</p>
+  <form class="enter" style="--e:.7s" id="partnerForm" action="https://formsubmit.co/support@shreeachyutam.in" method="POST">
+    <input type="hidden" name="_subject" value="New Website Request from Shree Achyutam Website">
+    <div class="form-row">
+      <div class="form-field">
+        <label class="form-label" for="name">Your Name *</label>
+        <input class="form-input" type="text" id="name" name="name" placeholder="Jane Smith" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="email">Work Email *</label>
+        <input class="form-input" type="email" id="email" name="email" placeholder="jane@company.com" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label class="form-label" for="company">Company / Organization *</label>
+        <input class="form-input" type="text" id="company" name="company" placeholder="Acme Industries" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="phone">Phone (optional)</label>
+        <input class="form-input" type="tel" id="phone" name="phone" placeholder="+1 555 000 0000">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label class="form-label" for="website">Current Website</label>
+        <input class="form-input" type="text" id="website" name="website" placeholder="yourcompany.com (if you have one)">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="timeline">Timeline *</label>
+        <select class="form-select" id="timeline" name="timeline" required>
+          <option value="" disabled selected>When do you need it?</option>
+          <option value="asap">As soon as possible</option>
+          <option value="1-3">Within 1–3 months</option>
+          <option value="3-6">Within 3–6 months</option>
+          <option value="exploring">Just exploring</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="message">Tell us about your project</label>
+      <textarea class="form-textarea" id="message" name="message" placeholder="What pages do you need? Any features, products or goals we should know about?"></textarea>
+    </div>
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="brief-progress" id="briefProgress">
+      <span>Your brief</span>
+      <div class="bp-track"><div class="bp-fill" id="bpFill"></div></div>
+      <span id="bpCount">0/6</span>
+    </div>
+    <button type="submit" class="form-submit" id="submitBtn">Send Website Request</button>
+    <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</main>
+
+<div class="success-overlay" id="successOverlay"></div>
+<div class="success-modal" id="successModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+  <button class="close-btn" id="closeModal">×</button>
+  <svg class="success-check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M21 33l7.5 7.5L44 25"/></svg>
+  <h2 id="successModalTitle">Request Sent!</h2>
+  <p>Thanks for reaching out. We'll review your website brief and get back to you within 24 hours.</p>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/">Shree <span>Achyutam</span></a>
+      <p class="footer-tagline">Custom software engineered for the factory floor — from ERPs and MES to industrial automation.</p>
+      <div class="footer-status"><i aria-hidden="true"></i> Available for new projects</div>
+      <p class="footer-location">Bilimora, Gujarat &middot; Global operations from Bengaluru</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Navigate</h4>
+      <a href="/#services">Services</a>
+      <a href="/#process">Process</a>
+      <a href="/#clients">Clients</a>
+      <a href="/#contact">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Explore</h4>
+      <a href="/products/">Products</a>
+      <a href="/partnership/">Request a Website</a>
+      <a href="/#about">About us</a>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4 class="footer-heading">Get in touch</h4>
+      <a class="footer-contact-link" href="mailto:support@shreeachyutam.in"><span class="icon" aria-hidden="true">&#9993;</span>support@shreeachyutam.in</a>
+      <a class="footer-contact-link" href="tel:+918431999811"><span class="icon" aria-hidden="true">&#9742;</span>+91 84319 99811</a>
+      <div class="footer-map">
+        <iframe title="Shree Achyutam location on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.0!2d72.985518!3d20.768691!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQ2JzA3LjMiTiA3MsKwNTknMDcuOCJF!5e0!3m2!1sen!2sin!4v1700000000000" loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="100%" height="130"></iframe>
+        <span class="footer-map-caption">Bilimora, Navsari, Gujarat 396321</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2026 Shree Achyutam. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <span class="footer-bottom-note">Built for manufacturing</span>
+      <button class="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top &uarr;</button>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  // FormSubmit emails every application to support@shreeachyutam.in.
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/support@shreeachyutam.in';
+
+  const form = document.getElementById('partnerForm');
+  const successModal = document.getElementById('successModal');
+  const successOverlay = document.getElementById('successOverlay');
+  const closeBtn = document.getElementById('closeModal');
+  const formStatus = document.getElementById('formStatus');
+  const perks = document.querySelectorAll('.perk');
+  let lastFocused = null;
+
+  function setStatus(message, isError = false) {
+    if (!formStatus) return;
+    formStatus.textContent = message;
+    formStatus.classList.toggle('error', isError);
+  }
+
+  perks.forEach((perk) => {
+    const input = perk.querySelector('input[type="radio"]');
+    input.addEventListener('change', () => {
+      perks.forEach((p) => p.classList.toggle('selected', p.querySelector('input[type="radio"]').checked));
+    });
+  });
+
+  function onSuccessKeydown(e) {
+    if (e.key === 'Escape') hideSuccess();
+  }
+  function showSuccess() {
+    lastFocused = document.activeElement;
+    successModal.style.display = 'block';
+    document.dispatchEvent(new CustomEvent('partner:sent'));
+    successOverlay.style.display = 'block';
+    form.reset();
+    perks.forEach((p) => p.classList.remove('selected'));
+    if (closeBtn) closeBtn.focus();
+    document.addEventListener('keydown', onSuccessKeydown);
+  }
+  function hideSuccess() {
+    successModal.style.display = 'none';
+    successOverlay.style.display = 'none';
+    document.removeEventListener('keydown', onSuccessKeydown);
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const gotcha = form.querySelector('[name="_gotcha"]');
+    if (gotcha && gotcha.value) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setStatus('Sending…');
+
+    const get = (id) => document.getElementById(id).value.trim();
+    const formData = {
+      type: 'website',
+      name: get('name'),
+      email: get('email'),
+      company: get('company'),
+      phone: get('phone'),
+      website: get('website'),
+      timeline: get('timeline'),
+      websiteType: document.querySelector('input[name="websiteType"]:checked')?.value || '',
+      message: get('message'),
+      page: window.location.pathname
+    };
+
+    try {
+      const payload = {
+        _subject: 'New Website Request from Shree Achyutam Website',
+        _replyto: formData.email,
+        _gotcha: gotcha ? gotcha.value : '',
+        Name: formData.name,
+        'Work Email': formData.email,
+        Company: formData.company,
+        Phone: formData.phone || '-',
+        'Current Website': formData.website || '-',
+        Timeline: formData.timeline,
+        'Website Type': formData.websiteType,
+        Message: formData.message,
+        Page: formData.page
+      };
+
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) throw new Error('Email service returned ' + response.status);
+
+      const result = await response.json().catch(() => ({}));
+      if (result.success === 'false' || result.success === false) {
+        throw new Error(result.message || 'Email service rejected the submission');
+      }
+
+      setStatus('');
+      showSuccess();
+    } catch (err) {
+      console.error('Website request error:', err);
+      setStatus('Something went wrong. Please try again, or email support@shreeachyutam.in directly.', true);
+    } finally {
+      btn.textContent = 'Send Website Request';
+      btn.disabled = false;
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', hideSuccess);
+  if (successOverlay) successOverlay.addEventListener('click', hideSuccess);
+</script>
+<script>
+  /* Brief progress: website type + the five main fields */
+  (function () {
+    const form = document.getElementById('partnerForm');
+    const fill = document.getElementById('bpFill');
+    const count = document.getElementById('bpCount');
+    const box = document.getElementById('briefProgress');
+    if (!form || !fill) return;
+    const fields = ['name', 'email', 'company', 'timeline', 'message'].map((id) => document.getElementById(id));
+    const total = fields.length + 1;
+    function update() {
+      let done = document.querySelector('input[name="websiteType"]:checked') ? 1 : 0;
+      fields.forEach((f) => { if (f && f.value.trim() && f.checkValidity()) done++; });
+      fill.style.width = (done / total) * 100 + '%';
+      count.textContent = done + '/' + total;
+      box.classList.toggle('done', done === total);
+    }
+    document.addEventListener('input', update);
+    document.addEventListener('change', update);
+    form.addEventListener('reset', () => setTimeout(update, 0));
+    // The page script resets the form after a successful send
+    new MutationObserver(() => setTimeout(update, 0)).observe(document.querySelector('.perks'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    update();
+  })();
+</script>
+<script>
+  /* Typing headline: "Let's build your" website. → catalog. → online store. → brand. */
+  (function () {
+    const el = document.querySelector('.h1-type');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const words = ['website.', 'catalog.', 'online store.', 'brand.'];
+    const TYPE = 95, DELETE = 45, HOLD = 2200, GAP = 350;
+    let w = 0, n = words[0].length, deleting = true;
+    function tick() {
+      const word = words[w];
+      if (deleting) {
+        n--;
+        el.textContent = word.slice(0, n);
+        if (n === 0) { deleting = false; w = (w + 1) % words.length; return setTimeout(tick, GAP); }
+        return setTimeout(tick, DELETE);
+      }
+      n++;
+      el.textContent = words[w].slice(0, n);
+      if (n === words[w].length) { deleting = true; return setTimeout(tick, HOLD); }
+      setTimeout(tick, TYPE);
+    }
+    // Start once the headline has slid in (after the intro loader on a first visit)
+    const wait = document.documentElement.classList.contains('loader-skip') ? 1200 : 3200;
+    setTimeout(() => { deleting = true; tick(); }, wait + HOLD);
+  })();
+
+  /* Celebration: when the request is sent, the tick draws itself and green hexagons burst out */
+  (function () {
+    const modal = document.getElementById('successModal');
+    if (!modal) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const COLOURS = ['#00FFB2', '#00c887', '#7dffd6', '#EEF4FA'];
+    document.addEventListener('partner:sent', () => {
+      modal.classList.remove('celebrate');
+      void modal.offsetWidth;                       // restart the CSS animations
+      modal.classList.add('celebrate');
+      if (reduce.matches || !Element.prototype.animate) return;
+
+      const layer = document.createElement('div');
+      layer.className = 'confetti';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+      const N = 36;
+      let left = N;
+      for (let k = 0; k < N; k++) {
+        const p = document.createElement('i');
+        p.style.setProperty('--sz', 6 + Math.random() * 10 + 'px');
+        p.style.setProperty('--c', COLOURS[k % COLOURS.length]);
+        layer.appendChild(p);
+        const a = (k / N) * Math.PI * 2 + Math.random() * 0.4;
+        const d = 160 + Math.random() * 220;
+        const x = Math.cos(a) * d, y = Math.sin(a) * d;
+        const spin = (Math.random() - 0.5) * 720;
+        p.animate([
+          { transform: 'translate(0,0) rotate(0) scale(.4)', opacity: 1 },
+          { transform: `translate(${x * 0.8}px, ${y * 0.8}px) rotate(${spin * 0.7}deg) scale(1)`, opacity: 1, offset: 0.55 },
+          { transform: `translate(${x}px, ${y + 120}px) rotate(${spin}deg) scale(.8)`, opacity: 0 }
+        ], { duration: 1300 + Math.random() * 600, easing: 'cubic-bezier(.15,.7,.3,1)', delay: Math.random() * 120 })
+          .onfinish = () => { if (--left === 0) layer.remove(); };
+      }
+    });
+  })();
+</script>
+</body>
+</html>

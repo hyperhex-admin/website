@@ -4,24 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shree Achyutam — Custom Software for Manufacturing</title>
+  <meta name="description" content="Shree Achyutam builds custom software for manufacturers — ERP systems, factory automation, MES, IoT dashboards, and system integration. Based in Gujarat, serving globally.">
+  <meta name="theme-color" content="#060A0F">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://shreeachyutam.in/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shree Achyutam">
+  <meta property="og:title" content="Shree Achyutam — Custom Software for Manufacturing">
+  <meta property="og:description" content="Custom ERP, factory automation, MES, IoT dashboards, and industrial software built for the factory floor.">
+  <meta property="og:url" content="https://shreeachyutam.in/">
+  <meta property="og:image" content="https://shreeachyutam.in/assets/favicon.svg">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shree Achyutam — Custom Software for Manufacturing">
+  <meta name="twitter:description" content="Custom ERP, factory automation, MES, IoT dashboards, and industrial software built for the factory floor.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/css/styles.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/css/styles.css?v=7">
+  <link rel="stylesheet" href="/src/css/footer.css?v=3">
+  <link rel="stylesheet" href="/src/css/widgets.css?v=3">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}#rebrand-loader{display:none!important}.pw-section{display:none!important}.service-icon>*{stroke-dashoffset:0!important;opacity:1!important}</style></noscript>
+  <script>
+    try {
+      if (sessionStorage.getItem('sa-loader-seen') === '1') {
+        document.documentElement.classList.add('loader-skip');
+      } else {
+        sessionStorage.setItem('sa-loader-seen', '1');
+      }
+    } catch (e) { /* storage unavailable */ }
+  </script>
 </head>
-<div id="rebrand-loader">
+<body>
+<div id="rebrand-loader" aria-hidden="true">
   <div class="rebrand-content">
     <div class="old-brand">HyperHex<span>Solutions</span></div>
-    <div class="rebrand-arrow">→</div>
+    <div class="rebrand-arrow" aria-hidden="true">→</div>
     <div class="new-brand">Shree<span>Achyutam</span></div>
   </div>
-  <div class="rebrand-progress"><div class="rebrand-bar"></div></div>
+  <div class="rebrand-progress" aria-hidden="true"><div class="rebrand-bar"></div></div>
   <div class="rebrand-tagline">Custom Software for Manufacturing</div>
 </div>
-
-<body>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
 <!-- HEX BG -->
 <div class="hex-bg">
   <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
@@ -37,22 +63,30 @@
 <!-- NAV -->
 <nav>
   <div class="logo">Shree <span>Achyutam</span></div>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
     <li><a href="#services">Services</a></li>
     <li><a href="#products">Products</a></li>
     <li><a href="#process">Process</a></li>
     <li><a href="#clients">Clients</a></li>
     <li><a href="#about">About</a></li>
+    <li><a href="/partnership/">Website</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+  <div class="nav-actions">
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
+<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
 <!-- HERO -->
 <section class="hero">
+  <img class="hero-art" src="/assets/hero-scene.svg?v=1" alt="" aria-hidden="true" width="800" height="720" decoding="async" fetchpriority="high">
   <p class="hero-tag">Manufacturing Software Specialists</p>
   <h1>
-    Build.<br>
+    Build.......<br>
     Automate.<br>
     <span class="accent">Scale.</span>
   </h1>
@@ -89,6 +123,19 @@
       <span class="ticker-item"><span>⬡</span> API Integration</span>
       <span class="ticker-item"><span>⬡</span> Real-time Analytics</span>
     </div>
+  </div>
+</section>
+
+<!-- LIVE WIDGETS -->
+<section class="pw-section" id="live" aria-labelledby="pwTitle">
+  <div class="pw-header reveal">
+    <p class="section-label">On The Floor</p>
+    <h2 id="pwTitle">Your factory, at a glance.</h2>
+    <p>The dashboards we build turn machines, lines and schedules into one calm, live view.</p>
+  </div>
+  <div class="pw-frame" id="pwFrame">
+    <div class="pw-ground" aria-hidden="true"></div>
+    <div class="pw-stage" id="pwStage" role="img" aria-label="Seven glass dashboard widgets: 17+ projects delivered across 8 industry verticals, our ERP and Sign products, a countdown to the weekly sprint demo, an ERP production dashboard, live OPC-UA, MQTT and Modbus connections, our four-step delivery plan from Discover to Deploy and Own, and a factory automation switch lighting up its tile."></div>
   </div>
 </section>
 
@@ -140,7 +187,7 @@
       <span class="service-tag">Enterprise</span>
     </div>
 
-    <div class="service-card reveal" style="transition-delay:.1s">
+    <div class="service-card reveal" style="--d:.1s">
       <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M8 40V24l8-8 8 8 8-8 8 8V40" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <path d="M4 40h40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -152,7 +199,7 @@
       <span class="service-tag">Automation</span>
     </div>
 
-    <div class="service-card reveal" style="transition-delay:.2s">
+    <div class="service-card reveal" style="--d:.2s">
       <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="6" y="14" width="36" height="26" rx="2" stroke="currentColor" stroke-width="2"/>
         <path d="M16 14V10a2 2 0 012-2h12a2 2 0 012 2v4" stroke="currentColor" stroke-width="2"/>
@@ -163,7 +210,7 @@
       <span class="service-tag">Operations</span>
     </div>
 
-    <div class="service-card reveal" style="transition-delay:.05s">
+    <div class="service-card reveal" style="--d:.05s">
       <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="12" cy="24" r="5" stroke="currentColor" stroke-width="2"/>
         <circle cx="36" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
@@ -175,7 +222,7 @@
       <span class="service-tag">IoT</span>
     </div>
 
-    <div class="service-card reveal" style="transition-delay:.15s">
+    <div class="service-card reveal" style="--d:.15s">
       <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="8" y="8" width="14" height="14" rx="1" stroke="currentColor" stroke-width="2"/>
         <rect x="26" y="8" width="14" height="14" rx="1" stroke="currentColor" stroke-width="2"/>
@@ -187,7 +234,7 @@
       <span class="service-tag">Web</span>
     </div>
 
-    <div class="service-card reveal" style="transition-delay:.25s">
+    <div class="service-card reveal" style="--d:.25s">
       <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M24 6L38 14V30L24 38L10 30V14L24 6Z" stroke="currentColor" stroke-width="2"/>
         <path d="M24 6V38M10 14l14 8 14-8" stroke="currentColor" stroke-width="2"/>
@@ -197,7 +244,7 @@
       <span class="service-tag">Integration</span>
     </div>
 
-    <div class="service-card reveal" style="transition-delay:.3s">
+    <div class="service-card reveal" style="--d:.3s">
       <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M24 4L8 12v12c0 8 7.3 15.5 16 20 8.7-4.5 16-12 16-20V12L24 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <path d="M16 24l6 6 12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -214,12 +261,13 @@
 <section class="products" id="products">
   <div class="products-header reveal">
     <p class="section-label">Our Products</p>
-    <h2><span data-online-text="Live tools." data-offline-text="Tools we shipped.">Tools we shipped.</span> Shipped by Shree Achyutam.</h2>
+    <h2><span data-online-text="Live tools, ready to use." data-offline-text="Tools we've shipped.">Tools we've shipped.</span></h2>
     <p data-online-text="Software we've shipped and run ourselves — production-ready, deployed, and live right now." data-offline-text="Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.">Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.</p>
   </div>
-  <div class="products-grid">
+  <div class="products-marquee reveal" id="productsMarquee">
+  <div class="products-track" id="productsTrack">
 
-    <a class="product-card reveal" data-product-url="https://erp.shreeachyutam.in" aria-disabled="true" tabindex="-1">
+    <a class="product-card" data-product="erp" data-product-url="https://erp.shreeachyutam.in" aria-disabled="true" tabindex="-1">
       <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="2"/>
         <path d="M14 20h20M14 28h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -234,7 +282,7 @@
       </span>
     </a>
 
-    <a class="product-card reveal" style="transition-delay:.1s" data-product-url="https://ghostjobs.shreeachyutam.in" aria-disabled="true" tabindex="-1">
+    <a class="product-card" data-product="ghostjobs" data-product-url="https://ghostjobs.shreeachyutam.in" aria-disabled="true" tabindex="-1">
       <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M24 6C14 6 8 14 8 22v16l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3V22c0-8-6-16-16-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <circle cx="19" cy="20" r="2" fill="currentColor"/>
@@ -249,7 +297,7 @@
       </span>
     </a>
 
-    <a class="product-card reveal" style="transition-delay:.2s" data-product-url="https://cbm.shreeachyutam.in" aria-disabled="true" tabindex="-1">
+    <a class="product-card" data-product="cbm" data-product-url="https://cbm.shreeachyutam.in" aria-disabled="true" tabindex="-1">
       <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M24 5l16 9v20L24 43 8 34V14L24 5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <path d="M8 14l16 9 16-9M24 23v20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -263,7 +311,7 @@
       </span>
     </a>
 
-    <a class="product-card reveal" style="transition-delay:.3s" data-product-url="https://sign.shreeachyutam.in" aria-disabled="true" tabindex="-1">
+    <a class="product-card" data-product="sign" data-product-url="https://sign.shreeachyutam.in" aria-disabled="true" tabindex="-1">
       <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M6 42l3-9 24-24 6 6L15 39l-9 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <path d="M30 12l6 6M24 20l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -278,8 +326,9 @@
     </a>
 
   </div>
+  </div>
   <div class="products-more reveal" style="transition-delay:.2s">
-    <a href="products.html" class="btn-ghost">View All Products</a>
+    <a href="/products/" class="btn-ghost">View All Products</a>
   </div>
 </section>
 
@@ -369,17 +418,18 @@
     <h2 class="reveal">Featured Clients.</h2>
     <p class="clients-sub reveal" style="transition-delay:.05s">Due to NDAs, only a few clients shown. <span style="color:var(--hex)">More coming soon.</span></p>
     <div class="clients-grid reveal" style="transition-delay:.1s">
-      <img src="assets/images/clients/MMRLogo.PNG" alt="MMR" class="client-logo">
-      <img src="assets/images/clients/kirby-logo-final1b7566.jpg" alt="Kirby" class="client-logo">
+      <img src="assets/images/clients/MMRLogo.PNG" alt="MMR" class="client-logo" width="724" height="458" loading="lazy" decoding="async">
+      <img src="assets/images/clients/kirby-logo-final1b7566.jpg" alt="Kirby" class="client-logo" width="2450" height="699" loading="lazy" decoding="async">
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="cta-section" id="contact">
+  <section class="cta-section has-bg" id="contact">
+    <div class="section-bg section-bg--factory" aria-hidden="true"></div>
   <p class="section-label reveal">Get In Touch</p>
   <h2 class="reveal" style="transition-delay:.1s">Let's build<br><span>something real.</span></h2>
   <p class="reveal" style="transition-delay:.2s">Tell us about your manufacturing challenge. We'll come back with a realistic plan — not a sales pitch.</p>
-  <form class="contact-form reveal" id="contactForm" style="transition-delay:.3s">
+  <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/support@shreeachyutam.in" method="POST" style="transition-delay:.3s">
     <input type="hidden" name="_subject" value="New Project Inquiry from Shree Achyutam Website">
     <div class="form-row">
       <div class="form-field">
@@ -405,62 +455,95 @@
       <label class="form-label" for="message">Tell us about your project</label>
       <textarea class="form-textarea" id="message" name="message" placeholder="Describe your manufacturing challenge, current systems, timeline, and any specific requirements..."></textarea>
     </div>
-    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="btn-primary form-submit" id="submitBtn">
       <span id="btnText">Send Message</span>
       <span id="btnLoading" style="display:none">Sending...</span>
     </button>
+    <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
   </form>
-  <p style="margin-top:1.5rem; font-family:'DM Mono',monospace; font-size:.7rem; color:var(--muted); letter-spacing:.1em;" class="reveal" style="transition-delay:.4s">
-    OR REACH US AT · support@shreeachyutam.in
+  <p style="margin-top:1.5rem; font-family:'DM Mono',monospace; font-size:.7rem; color:var(--muted); letter-spacing:.1em;" class="reveal">
+    OR REACH US AT · <a href="mailto:support@shreeachyutam.in" style="color:inherit">support@shreeachyutam.in</a>
   </p>
 </section>
 
 <div class="form-overlay" id="formOverlay" style="display:none"></div>
-<div class="form-success" id="formSuccess" style="display:none">
-  <button class="close-btn" id="closeSuccess">×</button>
-  <h3>Message Sent!</h3>
+<div class="form-success" id="formSuccess" style="display:none" role="dialog" aria-modal="true" aria-labelledby="formSuccessTitle">
+  <button class="close-btn" id="closeSuccess" type="button" aria-label="Close">×</button>
+  <h3 id="formSuccessTitle">Message Sent!</h3>
   <p>Thanks for reaching out. We'll review your inquiry and get back to you within 24 hours.</p>
 </div>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
+<footer class="site-footer">
+  <div class="footer-top">
     <div class="footer-brand">
-      <div class="footer-logo">Shree <span>Achyutam</span></div>
-      <p class="footer-tagline">Custom Software for Manufacturing</p>
+      <a class="footer-logo" href="/">Shree <span>Achyutam</span></a>
+      <p class="footer-tagline">Custom software engineered for the factory floor — from ERPs and MES to industrial automation.</p>
+      <div class="footer-status"><i aria-hidden="true"></i> Available for new projects</div>
+      <p class="footer-location">Bilimora, Gujarat &middot; Global operations from Bengaluru</p>
     </div>
-    <div class="footer-nav">
+
+    <div class="footer-col">
       <h4 class="footer-heading">Navigate</h4>
-      <a href="#services">Services</a>
-      <a href="#products">Products</a>
-      <a href="#process">Process</a>
-      <a href="#clients">Clients</a>
-      <a href="#contact">Contact</a>
+      <a href="/#services">Services</a>
+      <a href="/#process">Process</a>
+      <a href="/#clients">Clients</a>
+      <a href="/#contact">Contact</a>
     </div>
-    <div class="footer-contact-wrap">
-      <div class="footer-contact">
-        <h4 class="footer-heading">Contact</h4>
-        <a href="mailto:support@shreeachyutam.in">support@shreeachyutam.in</a>
-        <a href="tel:+918431999811">+91 84319 99811</a>
-        <a href="https://maps.app.goo.gl/VpMKi415DkS1MDdv6" target="_blank" rel="noopener">Bilimora, Navsari, Gujarat 396321</a>
-        <p class="footer-tagline" style="margin-top:.35rem">Global Operations from Bengaluru</p>
-      </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Explore</h4>
+      <a href="/products/">Products</a>
+      <a href="/partnership/">Request a Website</a>
+      <a href="/#about">About us</a>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4 class="footer-heading">Get in touch</h4>
+      <a class="footer-contact-link" href="mailto:support@shreeachyutam.in"><span class="icon" aria-hidden="true">&#9993;</span>support@shreeachyutam.in</a>
+      <a class="footer-contact-link" href="tel:+918431999811"><span class="icon" aria-hidden="true">&#9742;</span>+91 84319 99811</a>
       <div class="footer-map">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.0!2d72.985518!3d20.768691!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQ2JzA3LjMiTiA3MsKwNTknMDcuOCJF!5e0!3m2!1sen!2sin!4v1700000000000"
-          width="100%" height="140" style="border:0; border-radius:6px; filter:invert(90%) hue-rotate(180deg) brightness(1.1) contrast(0.9);"
-          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <iframe title="Shree Achyutam location on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.0!2d72.985518!3d20.768691!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQ2JzA3LjMiTiA3MsKwNTknMDcuOCJF!5e0!3m2!1sen!2sin!4v1700000000000" loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="100%" height="130"></iframe>
+        <span class="footer-map-caption">Bilimora, Navsari, Gujarat 396321</span>
       </div>
     </div>
   </div>
+
   <div class="footer-bottom">
     <p class="footer-copy">&copy; 2026 Shree Achyutam. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <span class="footer-bottom-note">Built for manufacturing</span>
+      <button class="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top &uarr;</button>
+    </div>
   </div>
 </footer>
 
-<script src="src/js/product-status.js"></script>
-<script type="module" src="src/js/main.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Shree Achyutam",
+  "url": "https://shreeachyutam.in/",
+  "email": "support@shreeachyutam.in",
+  "telephone": "+91-8431999811",
+  "description": "Custom software for manufacturing: ERP systems, factory automation, MES, IoT dashboards, and system integration.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bilimora",
+    "addressRegion": "Gujarat",
+    "postalCode": "396321",
+    "addressCountry": "IN"
+  },
+  "areaServed": "Worldwide",
+  "sameAs": [
+    "https://github.com/hyperhex-admin/website"
+  ]
+}
+</script>
+<script src="/src/js/product-status.js?v=3"></script>
+<script type="module" src="/src/js/main.js?v=4"></script>
+<script src="/src/js/widgets.js?v=3" defer></script>
+<script src="/src/js/products-carousel.js?v=3" defer></script>
 </body>
 </html>
