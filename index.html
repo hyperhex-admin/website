@@ -24,16 +24,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600&family=Geist:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/css/styles.css?v=7">
-  <link rel="stylesheet" href="/src/css/footer.css?v=3">
-  <link rel="stylesheet" href="/src/css/widgets.css?v=3">
+  <link rel="stylesheet" href="/src/css/base.css?v=5">
+  <link rel="stylesheet" href="/src/css/home.css?v=5">
+  <link rel="stylesheet" href="/src/css/effects.css?v=4">
+  <link rel="stylesheet" href="/src/css/footer.css?v=5">
+  <link rel="stylesheet" href="/src/css/widgets.css?v=4">
   <noscript><style>.reveal{opacity:1!important;transform:none!important}#rebrand-loader{display:none!important}.pw-section{display:none!important}.service-icon>*{stroke-dashoffset:0!important;opacity:1!important}</style></noscript>
   <script>
     try {
+      // Show the intro loader only on the first page view in this tab
       if (sessionStorage.getItem('sa-loader-seen') === '1') {
         document.documentElement.classList.add('loader-skip');
       } else {
         sessionStorage.setItem('sa-loader-seen', '1');
+      }
+      // Arriving from another page of the site: start under the page-wipe panel (effects.css)
+      if (sessionStorage.getItem('sa-page-wipe') === '1') {
+        sessionStorage.removeItem('sa-page-wipe');
+        document.documentElement.classList.add('page-entering');
       }
     } catch (e) { /* storage unavailable */ }
   </script>
@@ -49,7 +57,7 @@
   <div class="rebrand-tagline">Custom Software for Manufacturing</div>
 </div>
 <!-- HEX BG -->
-<div class="hex-bg">
+<div class="hex-bg" aria-hidden="true">
   <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
     <defs>
       <pattern id="hexPattern" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
@@ -70,10 +78,10 @@
     <li><a href="#clients">Clients</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="/partnership/">Website</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#footer">Contact</a></li>
   </ul>
   <div class="nav-actions">
-    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+    <a class="nav-cta" href="#contact">Get a Quote</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
@@ -86,21 +94,21 @@
   <img class="hero-art" src="/assets/hero-scene.svg?v=1" alt="" aria-hidden="true" width="800" height="720" decoding="async" fetchpriority="high">
   <p class="hero-tag">Manufacturing Software Specialists</p>
   <h1>
-    Build.......<br>
-    Automate.<br>
-    <span class="accent">Scale.</span>
+    <span class="h1-line"><span>Build.......</span></span>
+    <span class="h1-line"><span>Automate.</span></span>
+    <span class="h1-line"><span class="accent">Scale.</span></span>
   </h1>
   <p class="hero-sub">
     From custom MES and ERP systems to full industrial automation — Shree Achyutam engineers the software your factory actually needs.
   </p>
   <div class="hero-actions">
-    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a Project</button>
-    <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+    <a class="btn-primary" href="#contact">Start a Project</a>
+    <a class="btn-ghost" href="#services">Explore Services</a>
   </div>
 
   <!-- TICKER -->
   <div class="ticker">
-    <div class="ticker-inner" id="ticker">
+    <div class="ticker-inner">
       <span class="ticker-item"><span>⬡</span> Custom ERP Systems</span>
       <span class="ticker-item"><span>⬡</span> Factory Automation</span>
       <span class="ticker-item"><span>⬡</span> SCADA Integration</span>
@@ -131,7 +139,7 @@
   <div class="pw-header reveal">
     <p class="section-label">On The Floor</p>
     <h2 id="pwTitle">Your factory, at a glance.</h2>
-    <p>The dashboards we build turn machines, lines and schedules into one calm, live view.</p>
+    <p class="section-intro">The dashboards we build turn machines, lines and schedules into one calm, live view.</p>
   </div>
   <div class="pw-frame" id="pwFrame">
     <div class="pw-ground" aria-hidden="true"></div>
@@ -143,11 +151,11 @@
 <section class="about" id="about">
   <div class="reveal">
     <p class="section-label">About Us</p>
-    <h2>Born in the field.<br>Built for the floor.</h2>
-    <p>We started as a tight-knit group of freelance engineers and developers — each of us embedded in manufacturing projects, building custom tools in the gaps where off-the-shelf software fell short.</p>
-    <p>Now we've formalized that expertise into Shree Achyutam. One team. Full stack. End-to-end ownership — from requirements to deployment to long-term support.</p>
+    <h2 class="section-title">Born in the field.<br>Built for the floor.</h2>
+    <p class="about-text">We started as a tight-knit group of freelance engineers and developers — each of us embedded in manufacturing projects, building custom tools in the gaps where off-the-shelf software fell short.</p>
+    <p class="about-text">Now we've formalized that expertise into Shree Achyutam. One team. Full stack. End-to-end ownership — from requirements to deployment to long-term support.</p>
   </div>
-  <div class="stat-grid reveal" style="transition-delay:.15s">
+  <div class="stat-grid reveal" style="--d:.15s">
     <div class="stat-box">
       <div class="stat-num">17+</div>
       <div class="stat-label">Projects Delivered</div>
@@ -171,8 +179,8 @@
 <section class="services" id="services">
   <div class="services-header reveal">
     <p class="section-label">What We Build</p>
-    <h2>Software for the machines that make everything.</h2>
-    <p>Every solution is engineered to match your production environment — whether custom-built or configured using platforms like ERPNext.</p>
+    <h2 class="section-title">Software for the machines that make everything.</h2>
+    <p class="section-intro">Every solution is engineered to match your production environment — whether custom-built or configured using platforms like ERPNext.</p>
   </div>
   <div class="services-grid">
 
@@ -261,73 +269,73 @@
 <section class="products" id="products">
   <div class="products-header reveal">
     <p class="section-label">Our Products</p>
-    <h2><span data-online-text="Live tools, ready to use." data-offline-text="Tools we've shipped.">Tools we've shipped.</span></h2>
-    <p data-online-text="Software we've shipped and run ourselves — production-ready, deployed, and live right now." data-offline-text="Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.">Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.</p>
+    <h2 class="section-title"><span data-online-text="Live tools, ready to use." data-offline-text="Tools we've shipped.">Tools we've shipped.</span></h2>
+    <p class="section-intro" data-online-text="Software we've shipped and run ourselves — production-ready, deployed, and live right now." data-offline-text="Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.">Software we've shipped and run ourselves. Our product servers are temporarily offline while we bring them back up — check back soon.</p>
   </div>
   <div class="products-marquee reveal" id="productsMarquee">
-  <div class="products-track" id="productsTrack">
+    <div class="products-track" id="productsTrack">
 
-    <a class="product-card" data-product="erp" data-product-url="https://erp.shreeachyutam.in" aria-disabled="true" tabindex="-1">
-      <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="2"/>
-        <path d="M14 20h20M14 28h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="36" cy="28" r="3" stroke="currentColor" stroke-width="2"/>
-      </svg>
-      <h3>ERP</h3>
-      <span class="product-tag">Enterprise</span>
-      <p>ERPNext-powered enterprise resource planning — inventory, procurement, production scheduling, finance, and HR in one system.</p>
-      <span class="product-launch">
-        <span data-online-text="Launch" data-offline-text="Temporarily offline">Temporarily offline</span>
-        <span class="launch-arrow" aria-hidden="true">↗</span>
-      </span>
-    </a>
+      <a class="product-card" data-product="erp" data-product-url="https://erp.shreeachyutam.in" aria-disabled="true" tabindex="-1">
+        <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M14 20h20M14 28h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="36" cy="28" r="3" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <h3>ERP</h3>
+        <span class="product-tag">Enterprise</span>
+        <p>ERPNext-powered enterprise resource planning — inventory, procurement, production scheduling, finance, and HR in one system.</p>
+        <span class="product-launch">
+          <span data-online-text="Launch" data-offline-text="Temporarily offline">Temporarily offline</span>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
 
-    <a class="product-card" data-product="ghostjobs" data-product-url="https://ghostjobs.shreeachyutam.in" aria-disabled="true" tabindex="-1">
-      <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 6C14 6 8 14 8 22v16l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3V22c0-8-6-16-16-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <circle cx="19" cy="20" r="2" fill="currentColor"/>
-        <circle cx="29" cy="20" r="2" fill="currentColor"/>
-      </svg>
-      <h3>Ghost Jobs</h3>
-      <span class="product-tag">Beta</span>
-      <p>AI-powered detector that checks a job posting across 8 signals to tell you if it's real — or a ghost listing.</p>
-      <span class="product-launch">
-        <span data-online-text="Launch" data-offline-text="Temporarily offline">Temporarily offline</span>
-        <span class="launch-arrow" aria-hidden="true">↗</span>
-      </span>
-    </a>
+      <a class="product-card" data-product="ghostjobs" data-product-url="https://ghostjobs.shreeachyutam.in" aria-disabled="true" tabindex="-1">
+        <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 6C14 6 8 14 8 22v16l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3V22c0-8-6-16-16-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="19" cy="20" r="2" fill="currentColor"/>
+          <circle cx="29" cy="20" r="2" fill="currentColor"/>
+        </svg>
+        <h3>Ghost Jobs</h3>
+        <span class="product-tag">Beta</span>
+        <p>AI-powered detector that checks a job posting across 8 signals to tell you if it's real — or a ghost listing.</p>
+        <span class="product-launch">
+          <span data-online-text="Launch" data-offline-text="Temporarily offline">Temporarily offline</span>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
 
-    <a class="product-card" data-product="cbm" data-product-url="https://cbm.shreeachyutam.in" aria-disabled="true" tabindex="-1">
-      <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 5l16 9v20L24 43 8 34V14L24 5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M8 14l16 9 16-9M24 23v20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
-      <h3>CBM Calculator</h3>
-      <span class="product-tag">Free</span>
-      <p>Instant cubic meter and volume calculator for freight and shipping quotes — no sign-up required.</p>
-      <span class="product-launch">
-        <span data-online-text="Launch" data-offline-text="Temporarily offline">Temporarily offline</span>
-        <span class="launch-arrow" aria-hidden="true">↗</span>
-      </span>
-    </a>
+      <a class="product-card" data-product="cbm" data-product-url="https://cbm.shreeachyutam.in" aria-disabled="true" tabindex="-1">
+        <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 5l16 9v20L24 43 8 34V14L24 5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8 14l16 9 16-9M24 23v20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <h3>CBM Calculator</h3>
+        <span class="product-tag">Free</span>
+        <p>Instant cubic meter and volume calculator for freight and shipping quotes — no sign-up required.</p>
+        <span class="product-launch">
+          <span data-online-text="Launch" data-offline-text="Temporarily offline">Temporarily offline</span>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
 
-    <a class="product-card" data-product="sign" data-product-url="https://sign.shreeachyutam.in" aria-disabled="true" tabindex="-1">
-      <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 42l3-9 24-24 6 6L15 39l-9 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M30 12l6 6M24 20l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <h3>Sign</h3>
-      <span class="product-tag">E-Signature</span>
-      <p>Documenso-powered document signing — send, sign, and manage contracts and agreements in minutes.</p>
-      <span class="product-launch">
-        <span data-online-text="Launch" data-offline-text="Temporarily offline">Temporarily offline</span>
-        <span class="launch-arrow" aria-hidden="true">↗</span>
-      </span>
-    </a>
+      <a class="product-card" data-product="sign" data-product-url="https://sign.shreeachyutam.in" aria-disabled="true" tabindex="-1">
+        <svg class="product-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 42l3-9 24-24 6 6L15 39l-9 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M30 12l6 6M24 20l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Sign</h3>
+        <span class="product-tag">E-Signature</span>
+        <p>Documenso-powered document signing — send, sign, and manage contracts and agreements in minutes.</p>
+        <span class="product-launch">
+          <span data-online-text="Launch" data-offline-text="Temporarily offline">Temporarily offline</span>
+          <span class="launch-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
 
+    </div>
   </div>
-  </div>
-  <div class="products-more reveal" style="transition-delay:.2s">
+  <div class="products-more reveal" style="--d:.2s">
     <a href="/products/" class="btn-ghost">View All Products</a>
   </div>
 </section>
@@ -336,9 +344,9 @@
 <section class="process" id="process">
   <div class="reveal">
     <p class="section-label">How We Work</p>
-    <h2>Structured delivery.<br>Zero surprises.</h2>
+    <h2 class="section-title">Structured delivery.<br>Zero surprises.</h2>
   </div>
-  <div class="process-steps reveal" style="transition-delay:.1s">
+  <div class="process-steps reveal" style="--d:.1s">
     <div class="step">
       <div class="step-num">01</div>
       <h4>Discover</h4>
@@ -366,9 +374,9 @@
 <section class="stack">
   <div class="reveal">
     <p class="section-label">Technology Stack</p>
-    <h2>We work across the full industrial software spectrum.</h2>
+    <h2 class="section-title">We work across the full industrial software spectrum.</h2>
   </div>
-  <div class="stack-grid reveal" style="transition-delay:.1s">
+  <div class="stack-grid reveal" style="--d:.1s">
     <div class="stack-group">
       <h4 class="stack-group-title">Industrial Protocols</h4>
       <div class="stack-pills">
@@ -413,23 +421,23 @@
 </section>
 
 <!-- CLIENTS -->
-  <section class="clients" id="clients">
-    <p class="section-label reveal">Trusted By</p>
-    <h2 class="reveal">Featured Clients.</h2>
-    <p class="clients-sub reveal" style="transition-delay:.05s">Due to NDAs, only a few clients shown. <span style="color:var(--hex)">More coming soon.</span></p>
-    <div class="clients-grid reveal" style="transition-delay:.1s">
-      <img src="assets/images/clients/MMRLogo.PNG" alt="MMR" class="client-logo" width="724" height="458" loading="lazy" decoding="async">
-      <img src="assets/images/clients/kirby-logo-final1b7566.jpg" alt="Kirby" class="client-logo" width="2450" height="699" loading="lazy" decoding="async">
-    </div>
-  </section>
+<section class="clients" id="clients">
+  <p class="section-label reveal">Trusted By</p>
+  <h2 class="section-title reveal">Featured Clients.</h2>
+  <p class="clients-sub reveal" style="--d:.05s">Due to NDAs, only a few clients shown. <span class="text-accent">More coming soon.</span></p>
+  <div class="clients-grid reveal" style="--d:.1s">
+    <img src="assets/images/clients/MMRLogo.PNG" alt="MMR" class="client-logo" width="724" height="458" loading="lazy" decoding="async">
+    <img src="assets/images/clients/kirby-logo-final1b7566.jpg" alt="Kirby" class="client-logo" width="2450" height="699" loading="lazy" decoding="async">
+  </div>
+</section>
 
-  <!-- CTA -->
-  <section class="cta-section has-bg" id="contact">
-    <div class="section-bg section-bg--factory" aria-hidden="true"></div>
+<!-- CONTACT -->
+<section class="cta-section has-bg" id="contact">
+  <div class="section-bg section-bg--factory" aria-hidden="true"></div>
   <p class="section-label reveal">Get In Touch</p>
-  <h2 class="reveal" style="transition-delay:.1s">Let's build<br><span>something real.</span></h2>
-  <p class="reveal" style="transition-delay:.2s">Tell us about your manufacturing challenge. We'll come back with a realistic plan — not a sales pitch.</p>
-  <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/support@shreeachyutam.in" method="POST" style="transition-delay:.3s">
+  <h2 class="reveal" style="--d:.1s">Let's build<br><span class="text-accent">something real.</span></h2>
+  <p class="cta-text reveal" style="--d:.2s">Tell us about your manufacturing challenge. We'll come back with a realistic plan — not a sales pitch.</p>
+  <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/support@shreeachyutam.in" method="POST" style="--d:.3s">
     <input type="hidden" name="_subject" value="New Project Inquiry from Shree Achyutam Website">
     <div class="form-row">
       <div class="form-field">
@@ -455,27 +463,27 @@
       <label class="form-label" for="message">Tell us about your project</label>
       <textarea class="form-textarea" id="message" name="message" placeholder="Describe your manufacturing challenge, current systems, timeline, and any specific requirements..."></textarea>
     </div>
-    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="btn-primary form-submit" id="submitBtn">
       <span id="btnText">Send Message</span>
-      <span id="btnLoading" style="display:none">Sending...</span>
+      <span id="btnLoading" hidden>Sending...</span>
     </button>
     <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
   </form>
-  <p style="margin-top:1.5rem; font-family:'DM Mono',monospace; font-size:.7rem; color:var(--muted); letter-spacing:.1em;" class="reveal">
-    OR REACH US AT · <a href="mailto:support@shreeachyutam.in" style="color:inherit">support@shreeachyutam.in</a>
+  <p class="cta-note reveal">
+    OR REACH US AT · <a href="mailto:support@shreeachyutam.in">support@shreeachyutam.in</a>
   </p>
 </section>
 
-<div class="form-overlay" id="formOverlay" style="display:none"></div>
-<div class="form-success" id="formSuccess" style="display:none" role="dialog" aria-modal="true" aria-labelledby="formSuccessTitle">
+<div class="form-overlay" id="formOverlay" hidden></div>
+<div class="form-success" id="formSuccess" hidden role="dialog" aria-modal="true" aria-labelledby="formSuccessTitle">
   <button class="close-btn" id="closeSuccess" type="button" aria-label="Close">×</button>
   <h3 id="formSuccessTitle">Message Sent!</h3>
   <p>Thanks for reaching out. We'll review your inquiry and get back to you within 24 hours.</p>
 </div>
 
 <!-- FOOTER -->
-<footer class="site-footer">
+<footer class="site-footer" id="footer">
   <div class="footer-top">
     <div class="footer-brand">
       <a class="footer-logo" href="/">Shree <span>Achyutam</span></a>
@@ -514,7 +522,7 @@
     <p class="footer-copy">&copy; 2026 Shree Achyutam. All rights reserved.</p>
     <div class="footer-bottom-links">
       <span class="footer-bottom-note">Built for manufacturing</span>
-      <button class="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top &uarr;</button>
+      <button class="back-to-top" type="button">Back to top &uarr;</button>
     </div>
   </div>
 </footer>
@@ -542,7 +550,7 @@
 }
 </script>
 <script src="/src/js/product-status.js?v=3"></script>
-<script type="module" src="/src/js/main.js?v=4"></script>
+<script type="module" src="/src/js/home.js?v=4"></script>
 <script src="/src/js/widgets.js?v=3" defer></script>
 <script src="/src/js/products-carousel.js?v=3" defer></script>
 </body>

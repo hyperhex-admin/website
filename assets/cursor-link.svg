@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
+  <!-- Cursor over links and buttons: the same dart plus a small hexagon -->
+  <path d="M3 2 L23 11.5 L13.5 14 L10.5 23.5 Z"
+        fill="#00FFB2" stroke="#060A0F" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M21 17.5 L24.5 19.5 L24.5 23.5 L21 25.5 L17.5 23.5 L17.5 19.5 Z"
+        fill="#060A0F" stroke="#00FFB2" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

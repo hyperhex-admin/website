@@ -10,11 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/css/styles.css?v=3">
+  <link rel="stylesheet" href="/src/css/base.css?v=5">
+  <link rel="stylesheet" href="/src/css/home.css?v=5">
 </head>
 <body>
-  <div class="hex-bg">
-    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+  <div class="hex-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
       <defs>
         <pattern id="hexPattern" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
           <polygon points="30,2 58,17 58,35 30,50 2,35 2,17" fill="none" stroke="#00FFB2" stroke-width=".6"/>
@@ -25,18 +26,18 @@
   </div>
 
   <nav>
-    <a href="/" class="logo" style="text-decoration:none">Shree <span>Achyutam</span></a>
+    <a href="/" class="logo">Shree <span>Achyutam</span></a>
   </nav>
 
-  <main class="hero" style="min-height:calc(100vh - 120px);align-items:flex-start;">
-    <p class="hero-tag" style="opacity:1;animation:none">404 / Page not found</p>
-    <h1 style="opacity:1;animation:none">Nothing<br><span class="accent">Here.</span></h1>
-    <p class="hero-sub" style="opacity:1;animation:none">
+  <main class="hero hero--static">
+    <p class="hero-tag">404 / Page not found</p>
+    <h1>Nothing<br><span class="accent">Here.</span></h1>
+    <p class="hero-sub">
       The page you were looking for doesn't exist or has moved.
     </p>
-    <div class="hero-actions" style="opacity:1;animation:none">
-      <a class="btn-primary" href="/" style="text-decoration:none;display:inline-block">Back to Home</a>
-      <a class="btn-ghost" href="/#contact" style="text-decoration:none;display:inline-block">Contact Us</a>
+    <div class="hero-actions">
+      <a class="btn-primary" href="/">Back to Home</a>
+      <a class="btn-ghost" href="/#contact">Contact Us</a>
     </div>
   </main>
 </body>

@@ -16,7 +16,6 @@
   color: var(--white); line-height: 1;
   margin-bottom: .8rem;
 }
-.pw-header p { font-size: 1rem; color: var(--muted); font-weight: 300; }
 
 @media (max-width: 600px) {
   .pw-section { padding: 6rem 0; }

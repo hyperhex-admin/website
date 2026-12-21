@@ -21,13 +21,32 @@ Pages use clean URLs (no `.html` in the address bar):
 
 ## Structure
 
+Pages:
+
 - `index.html`, `products/index.html`, `partnership/index.html` — public pages
-- `business-card/index.html` — printable card (not indexed)
-- `src/css/styles.css` — shared styles for home / 404
-- `src/css/footer.css` — professional footer (all public pages)
-- `src/js/main.js` — UI behaviour (mobile nav, reveals, contact form → email)
-- `src/js/product-status.js` — product availability toggle
-- `assets/favicon.svg`, `assets/cursor.png`, `robots.txt`, `sitemap.xml`, `404.html` — site metadata
+- `business-card/index.html` — printable card (not indexed, self-contained)
+- `404.html` — not-found page
+
+Each page loads `base.css` plus its own stylesheet and script:
+
+| Page | CSS | JS |
+| --- | --- | --- |
+| Home (and 404) | `src/css/home.css`, `widgets.css` | `src/js/home.js`, `widgets.js`, `products-carousel.js` |
+| Products | `src/css/products.css` | `src/js/products.js` |
+| Request a Website | `src/css/partnership.css` | `src/js/partnership.js` |
+
+Shared files:
+
+- `src/css/base.css` — colours, reset, intro loader, scroll reveal, form fields, shared animations, reduced-motion rules
+- `src/css/footer.css` — footer (all public pages)
+- `src/js/site.js` — small helpers the page scripts import: scroll reveal, scroll progress bar, magnetic buttons, back-to-top
+- `src/css/effects.css` + `src/js/effects.js` — site-wide motion effects (home, products, partnership): hex-grid spotlight, page-wipe transitions, label scramble, word-by-word headings, scroll-boosted strips. All of it is switched off for "reduce motion", and the mouse-only parts are skipped on touch screens
+- `src/js/product-status.js` — product availability toggle (see below)
+- `assets/` — images, favicon, cursor (`cursor-link.svg`, used on every page); `robots.txt`, `sitemap.xml` — site metadata
+
+Page scripts are ES modules (`<script type="module">`) and import from `site.js` and `effects.js`.
+
+When you change a CSS or JS file, bump its `?v=` number in the pages that load it so browsers fetch the new copy.
 
 ## Contact forms → email
 

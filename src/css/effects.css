@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Signature effects (effects.js). Loaded after base.css on the main pages.
+   ========================================================================== */
+
+
+/* ---------- Hex-grid spotlight ---------- */
+/* effects.js adds a second, brighter hex grid; only a circle around the mouse shows */
+
+.hex-glow {
+  opacity: .5;
+  -webkit-mask-image: radial-gradient(circle 240px at var(--mx, -999px) var(--my, -999px), #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle 240px at var(--mx, -999px) var(--my, -999px), #000 0%, transparent 70%);
+}
+
+
+/* ---------- Page transitions ---------- */
+/* A dark panel with glowing green edges, drawn on <html> so it can cover the
+   new page from its very first paint (the class is set in the <head> script). */
+
+html.page-leaving::after,
+html.page-entering::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--dark);
+  box-shadow: 0 -2px 0 var(--hex), 0 -30px 80px rgba(0,255,178,.35),
+              0 2px 0 var(--hex), 0 30px 80px rgba(0,255,178,.35);
+  pointer-events: none;
+}
+/* Leaving: the panel rises from below and covers the page */
+html.page-leaving::after { animation: wipeCover .45s cubic-bezier(.7,0,.3,1) forwards; }
+/* Arriving: the panel carries on upward and uncovers the new page */
+html.page-entering::after { animation: wipeReveal .6s cubic-bezier(.7,0,.3,1) .05s forwards; }
+/* Entrance animations wait for the panel instead of the intro loader */
+html.page-entering { --loader-time: .45s; }
+
+@keyframes wipeCover {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+@keyframes wipeReveal {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-110%); }
+}
+
+
+/* ---------- Word-by-word headings ---------- */
+/* Each word rises out of its own mask (.word), one after another */
+
+.split-words .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: .06em 0 .08em;
+  margin: -.06em 0 -.08em;            /* the padding gives room for the glyphs; the margin cancels it out */
+}
+.split-words .word > span {
+  display: inline-block;
+  transform: translateY(110%) rotate(6deg);
+  transform-origin: left bottom;
+  transition: transform 1s var(--ease-out);
+  transition-delay: calc(var(--word-index, 0) * 60ms);
+}
+.split-words.words-in .word > span { transform: none; }
+
+
+/* ---------- Scroll-reactive ticker ---------- */
+/* The words lean into the scroll direction (effects.js sets --scroll-skew) */
+
+.ticker-item { display: inline-block; transform: skewX(var(--scroll-skew, 0deg)); }
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html.page-leaving::after,
+  html.page-entering::after { display: none; }
+}
