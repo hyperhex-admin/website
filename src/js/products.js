@@ -31,7 +31,7 @@ revealWordsOnScroll(document.querySelectorAll(".products-hero h1, .detail-head h
 // works. three.js is large, so it is only fetched once the page has settled.
 if (canShow3D()) {
   whenPageSettled(() => {
-    import("./product-scenes.js?v=2")
+    import("./product-scenes.js?v=3")
       .then(({ startProductScenes }) => startProductScenes(document.querySelectorAll(".product-detail")))
       .catch(() => {});   // the panels simply stay as they are
   });

@@ -284,6 +284,10 @@ body.nav-open { overflow: hidden; }
   animation-delay: 0s;
 }
 
+/* While the 3D scene is on its way, the illustration stays hidden (see the
+   <head> script in index.html), so it never flashes up and gets swapped out. */
+.hero-3d-coming img.hero-art { visibility: hidden; }
+
 /* A hero that is shown as-is, without the entrance (404 page) */
 .hero--static { min-height: calc(100vh - 120px); align-items: flex-start; }
 .hero--static > * { opacity: 1 !important; animation: none !important; }

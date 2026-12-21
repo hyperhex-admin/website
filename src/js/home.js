@@ -13,7 +13,6 @@ import {
   numberItems,
   setupBackToTop,
   canShow3D,
-  whenPageSettled,
 } from "./site.js";
 import {
   initSiteEffects,
@@ -161,14 +160,21 @@ if (!reducedMotion.matches) {
   }, { passive: true });
 }
 
-// The 3D factory scene replaces the illustration once the page has settled,
-// where WebGL works. three.js is large, so it is only fetched then.
+// The 3D factory scene replaces the illustration where WebGL works.
+// The <head> script has already hidden the illustration (html.hero-3d-coming)
+// and started downloading three.js, so the old picture never flashes up first.
+// If the scene cannot start, the illustration is shown after all.
+function showIllustration() {
+  document.documentElement.classList.remove("hero-3d-coming");
+}
+
 if (canShow3D()) {
-  whenPageSettled(() => {
-    import("./hero-scene.js?v=2")
-      .then(({ startHeroScene }) => startHeroScene(hero, heroArt))
-      .catch(() => {});   // the illustration simply stays
-  });
+  import("./hero-scene.js?v=3")
+    .then(({ startHeroScene }) => startHeroScene(hero, heroArt))
+    .then((started) => { if (!started) showIllustration(); })
+    .catch(showIllustration);
+} else {
+  showIllustration();
 }
 
 // The illustration drifts against the mouse

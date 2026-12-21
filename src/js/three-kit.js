@@ -3,7 +3,8 @@
    the site's materials, a few building helpers and the render loop.
    ========================================================================== */
 
-import * as THREE from "../vendor/three.module.min.js";
+// Only the parts of three.js the scenes use (see README for how it is built)
+import * as THREE from "../vendor/three.site.min.js";
 
 export { THREE };
 
@@ -71,7 +72,7 @@ export function glowDisc(size) {
 export function createRenderer(canvas) {
   try {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, RESOLUTION_STEPS[0]));
     return renderer;
   } catch {
     return null;
@@ -103,13 +104,44 @@ export function addLights(scene, glowAt) {
   scene.add(glow);
 }
 
-// Call frame(seconds) on every animation frame while `element` is on screen
-export function animateWhileVisible(element, frame) {
+// Prepare every shader before the scene first appears, so the first frame
+// does not freeze the page. Browsers that cannot do it in the background
+// just compile on the first frame instead.
+export async function prepareScene(renderer, scene, camera) {
+  try {
+    await renderer.compileAsync(scene, camera);
+  } catch {
+    /* compiled on first draw instead */
+  }
+}
+
+// Call frame(seconds) on every animation frame while `element` is on screen.
+// If the device cannot keep up (slower than ~35 frames a second), the scene
+// is drawn at a lower resolution so the page stays smooth.
+const SLOW_FRAME = 28;                  // ms
+const RESOLUTION_STEPS = [1.75, 1, 0.75];
+
+export function animateWhileVisible(element, frame, renderer) {
   const clock = new THREE.Clock();
   let running = false;
+  let last = 0, slowFrames = 0, measured = 0;
 
-  function tick() {
+  function lowerResolutionIfSlow(now) {
+    const gap = now - last;
+    last = now;
+    if (gap > 200) return;              // the tab was hidden or the page paused
+    measured++;
+    if (gap > SLOW_FRAME) slowFrames++;
+    if (measured < 90) return;
+
+    const next = RESOLUTION_STEPS.find((step) => step < renderer.getPixelRatio());
+    if (slowFrames > 45 && next) renderer.setPixelRatio(next);
+    measured = slowFrames = 0;
+  }
+
+  function tick(now) {
     if (!running) return;
+    lowerResolutionIfSlow(now);
     frame(clock.getElapsedTime());
     requestAnimationFrame(tick);
   }
@@ -117,6 +149,9 @@ export function animateWhileVisible(element, frame) {
   new IntersectionObserver(([entry]) => {
     const wasRunning = running;
     running = entry.isIntersecting;
-    if (running && !wasRunning) requestAnimationFrame(tick);
+    if (running && !wasRunning) {
+      last = performance.now();
+      requestAnimationFrame(tick);
+    }
   }).observe(element);
 }

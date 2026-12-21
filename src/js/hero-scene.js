@@ -19,8 +19,8 @@ import {
   THREE, GREEN, BLUE,
   bodyMaterial, panelMaterial, glowMaterial,
   smooth, mix, outline, hexPrism, glowDisc,
-  createRenderer, fitToCanvas, addLights, animateWhileVisible,
-} from "./three-kit.js?v=1";
+  createRenderer, fitToCanvas, addLights, prepareScene, animateWhileVisible,
+} from "./three-kit.js?v=3";
 
 
 /* ---------- Layout (world units; y is up, the platform top is y = 0) ---------- */
@@ -450,9 +450,9 @@ function buildSpecks(scene) {
 
 /**
  * Put the scene into the hero in place of `fallback` (the SVG <img>).
- * Returns false, and leaves the SVG, if WebGL cannot start.
+ * Resolves to false, and leaves the SVG, if WebGL cannot start.
  */
-export function startHeroScene(hero, fallback) {
+export async function startHeroScene(hero, fallback) {
   const canvas = document.createElement("canvas");
   canvas.className = "hero-art hero-3d";
   canvas.setAttribute("aria-hidden", "true");
@@ -537,10 +537,11 @@ export function startHeroScene(hero, fallback) {
     renderer.render(scene, camera);
   }
 
-  // Swap in the canvas; the SVG goes once the canvas has faded in over it
+  // Get the shaders ready first, then swap the canvas in for the SVG
+  await prepareScene(renderer, scene, camera);
   fallback.before(canvas);
+  fallback.remove();
   fitToCanvas(renderer, camera);
-  animateWhileVisible(hero, frame);
-  canvas.addEventListener("animationend", () => fallback.remove(), { once: true });
+  animateWhileVisible(hero, frame, renderer);
   return true;
 }

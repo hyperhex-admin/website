@@ -17,8 +17,8 @@ import {
   THREE, GREEN, BLUE,
   bodyMaterial, panelMaterial, glowMaterial,
   smooth, mix, clamp01, outline, hexPrism, glowDisc,
-  createRenderer, fitToCanvas, addLights, animateWhileVisible,
-} from "./three-kit.js?v=1";
+  createRenderer, fitToCanvas, addLights, prepareScene, animateWhileVisible,
+} from "./three-kit.js?v=3";
 
 
 /* ---------- Small helpers ---------- */
@@ -299,7 +299,7 @@ const MODELS = {
   sign: buildSign,
 };
 
-function startPanelScene(panel, buildModel) {
+async function startPanelScene(panel, buildModel) {
   const canvas = document.createElement("canvas");
   canvas.className = "detail-3d";
   canvas.setAttribute("aria-hidden", "true");
@@ -335,6 +335,7 @@ function startPanelScene(panel, buildModel) {
   });
   panel.addEventListener("pointerleave", () => { lean.targetX = lean.targetY = 0; });
 
+  await prepareScene(renderer, scene, camera);   // shaders first, so showing it never stutters
   panel.querySelector(".detail-head").after(canvas);
   panel.classList.add("has-3d");
   fitToCanvas(renderer, camera);
@@ -346,7 +347,7 @@ function startPanelScene(panel, buildModel) {
     base.rotation.y = holder.rotation.y;
     update(time);
     renderer.render(scene, camera);
-  });
+  }, renderer);
 }
 
 /** Add a model to each product panel that has one in MODELS (by its id). */
