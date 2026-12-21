@@ -231,3 +231,122 @@ export function speedUpOnScroll(strips) {
     if (!frame) frame = requestAnimationFrame(update);
   }, { passive: true });
 }
+
+
+/* ---------- 6. Dot field ---------- */
+// A grid of small dots behind a section, like a dot-matrix display.
+// - A slow wave of light rolls across it all the time.
+// - Dots near the mouse swell, brighten and lean away from it.
+// - A click or tap sends a ripple across the grid; one also starts on its
+//   own every few seconds, so touch screens see the effect too.
+// It only draws while the section is on screen.
+
+const DOT_GAP = 26;           // px between dots
+const MOUSE_REACH = 150;      // px around the mouse that reacts
+const MOUSE_PUSH = 12;        // px the dots nearest the mouse move away
+const RIPPLE_SPEED = 0.8;     // px per ms
+const RIPPLE_WIDTH = 60;      // px, thickness of a ripple's ring
+const AUTO_RIPPLE_EVERY = 4500; // ms
+
+function startDotField(section) {
+  const canvas = document.createElement("canvas");
+  canvas.className = "dot-field";
+  canvas.setAttribute("aria-hidden", "true");
+  section.prepend(canvas);
+  section.classList.add("has-dot-field");
+  const ctx = canvas.getContext("2d");
+
+  let width = 0, height = 0;
+  let mouse = null;           // { x, y } inside the section, or null
+  let ripples = [];           // { x, y, start }
+  let lastAutoRipple = 0;
+  let onScreen = false;
+  let frame = 0;
+
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = section.clientWidth;
+    height = section.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function pointIn(event) {
+    const box = section.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  }
+
+  // How brightly one dot shines (0–1) and how far it is pushed, at time `now`
+  function dotAt(x, y, now) {
+    let glow = 0.12 + 0.12 * Math.sin(now / 900 - (x + y) / 150);  // the slow wave
+    let pushX = 0, pushY = 0;
+
+    if (mouse) {
+      const dx = x - mouse.x, dy = y - mouse.y;
+      const distance = Math.hypot(dx, dy) || 1;
+      const closeness = 1 - distance / MOUSE_REACH;   // 1 at the mouse, 0 at the edge
+      if (closeness > 0) {
+        glow = Math.max(glow, closeness);
+        pushX += (dx / distance) * closeness * MOUSE_PUSH;
+        pushY += (dy / distance) * closeness * MOUSE_PUSH;
+      }
+    }
+
+    const farthest = Math.hypot(width, height);
+    for (const ripple of ripples) {
+      const dx = x - ripple.x, dy = y - ripple.y;
+      const distance = Math.hypot(dx, dy) || 1;
+      const front = (now - ripple.start) * RIPPLE_SPEED;
+      const onRing = 1 - Math.abs(distance - front) / RIPPLE_WIDTH;
+      if (onRing > 0) {
+        const strength = onRing * (1 - front / farthest);   // fades as it spreads
+        glow = Math.max(glow, strength);
+        pushX += (dx / distance) * strength * 6;
+        pushY += (dy / distance) * strength * 6;
+      }
+    }
+    return { glow, pushX, pushY };
+  }
+
+  function draw(now) {
+    if (now - lastAutoRipple > AUTO_RIPPLE_EVERY) {
+      lastAutoRipple = now;
+      ripples.push({ x: Math.random() * width, y: Math.random() * height, start: now });
+    }
+    const farthest = Math.hypot(width, height);
+    ripples = ripples.filter((ripple) => (now - ripple.start) * RIPPLE_SPEED < farthest);
+
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#00FFB2";
+    for (let y = DOT_GAP / 2; y < height; y += DOT_GAP) {
+      for (let x = DOT_GAP / 2; x < width; x += DOT_GAP) {
+        const { glow, pushX, pushY } = dotAt(x, y, now);
+        const size = 1.5 + glow * 3;
+        ctx.globalAlpha = 0.12 + glow * 0.7;
+        ctx.fillRect(x + pushX - size / 2, y + pushY - size / 2, size, size);
+      }
+    }
+
+    frame = onScreen ? requestAnimationFrame(draw) : 0;
+  }
+
+  section.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "mouse") mouse = pointIn(event);
+  });
+  section.addEventListener("pointerleave", () => { mouse = null; });
+  section.addEventListener("pointerdown", (event) => {
+    ripples.push({ ...pointIn(event), start: performance.now() });
+  });
+
+  new ResizeObserver(resize).observe(section);
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    if (onScreen && !frame) frame = requestAnimationFrame(draw);
+  }).observe(section);
+}
+
+export function rippleDotField(sections) {
+  if (reducedMotion.matches) return;
+  sections.forEach(startDotField);
+}

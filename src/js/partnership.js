@@ -3,7 +3,7 @@
    ========================================================================== */
 
 import { reducedMotion, setupBackToTop } from "./site.js";
-import { initSiteEffects, scrambleOnReveal } from "./effects.js?v=3";
+import { initSiteEffects, scrambleOnReveal } from "./effects.js?v=4";
 
 setupBackToTop();
 initSiteEffects();

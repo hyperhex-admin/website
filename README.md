@@ -31,8 +31,8 @@ Each page loads `base.css` plus its own stylesheet and script:
 
 | Page | CSS | JS |
 | --- | --- | --- |
-| Home (and 404) | `src/css/home.css`, `widgets.css` | `src/js/home.js`, `widgets.js`, `products-carousel.js` |
-| Products | `src/css/products.css` | `src/js/products.js` |
+| Home (and 404) | `src/css/home.css`, `widgets.css` | `src/js/home.js`, `widgets.js`, `products-carousel.js`; `hero-scene.js` (loaded by home.js) |
+| Products | `src/css/products.css` | `src/js/products.js`; `product-scenes.js` (loaded by products.js) |
 | Request a Website | `src/css/partnership.css` | `src/js/partnership.js` |
 
 Shared files:
@@ -40,7 +40,11 @@ Shared files:
 - `src/css/base.css` — colours, reset, intro loader, scroll reveal, form fields, shared animations, reduced-motion rules
 - `src/css/footer.css` — footer (all public pages)
 - `src/js/site.js` — small helpers the page scripts import: scroll reveal, scroll progress bar, magnetic buttons, back-to-top
-- `src/css/effects.css` + `src/js/effects.js` — site-wide motion effects (home, products, partnership): hex-grid spotlight, page-wipe transitions, label scramble, word-by-word headings, scroll-boosted strips. All of it is switched off for "reduce motion", and the mouse-only parts are skipped on touch screens
+- `src/css/effects.css` + `src/js/effects.js` — site-wide motion effects (home, products, partnership): hex-grid spotlight, page-wipe transitions, label scramble, word-by-word headings, scroll-boosted strips, the interactive dot field (technology stack). All of it is switched off for "reduce motion", and the mouse-only parts are skipped on touch screens
+- `src/js/hero-scene.js` — the homepage's 3D factory scene (three.js). home.js loads it after the page has loaded, only where WebGL works and "reduce motion" is off; otherwise the SVG `assets/hero-scene.svg` stays
+- `src/js/product-scenes.js` — a 3D model in each product panel on the Products page (ERP, Ghost Jobs, CBM, Sign), loaded the same way
+- `src/js/three-kit.js` — what both 3D files share: the site's materials, building helpers, lights and the render loop
+- `src/vendor/three.module.min.js` — three.js r188 (MIT licence), bundled into one minified file with `npx esbuild node_modules/three/build/three.module.js --bundle --minify --format=esm`
 - `src/js/product-status.js` — product availability toggle (see below)
 - `assets/` — images, favicon, cursor (`cursor-link.svg`, used on every page); `robots.txt`, `sitemap.xml` — site metadata
 

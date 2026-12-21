@@ -12,13 +12,16 @@ import {
   makeMagnetic,
   numberItems,
   setupBackToTop,
+  canShow3D,
+  whenPageSettled,
 } from "./site.js";
 import {
   initSiteEffects,
   scrambleOnReveal,
   revealWordsOnScroll,
   speedUpOnScroll,
-} from "./effects.js?v=3";
+  rippleDotField,
+} from "./effects.js?v=4";
 
 revealOnScroll();
 showScrollProgress();
@@ -32,6 +35,8 @@ scrambleOnReveal(document.querySelectorAll(".hero-tag, .section-label"));
 revealWordsOnScroll(document.querySelectorAll(".section-title, .pw-header h2, .cta-section h2"));
 // The ticker and the products strip (built by products-carousel.js) race while you scroll
 speedUpOnScroll(document.querySelectorAll(".ticker-inner, .products-track"));
+// A dot-matrix field behind the technology stack that reacts to the mouse
+rippleDotField(document.querySelectorAll(".stack"));
 
 
 /* ---------- Mobile menu ---------- */
@@ -154,6 +159,16 @@ if (!reducedMotion.matches) {
       requestAnimationFrame(updateHeroScroll);
     }
   }, { passive: true });
+}
+
+// The 3D factory scene replaces the illustration once the page has settled,
+// where WebGL works. three.js is large, so it is only fetched then.
+if (canShow3D()) {
+  whenPageSettled(() => {
+    import("./hero-scene.js?v=2")
+      .then(({ startHeroScene }) => startHeroScene(hero, heroArt))
+      .catch(() => {});   // the illustration simply stays
+  });
 }
 
 // The illustration drifts against the mouse

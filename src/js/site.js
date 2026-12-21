@@ -91,3 +91,26 @@ export function setupBackToTop() {
     });
   });
 }
+
+
+/* Whether to show the three.js scenes: WebGL works, motion is allowed and
+   the visitor has not asked to save data. */
+export function canShow3D() {
+  if (reducedMotion.matches || navigator.connection?.saveData) return false;
+  return Boolean(document.createElement("canvas").getContext("webgl2"));
+}
+
+/* Run `callback` once, after the page has loaded, or after 2s if something
+   slow (like the footer map) is holding up the load event. Used to fetch
+   heavy extras such as three.js without slowing the first view. */
+export function whenPageSettled(callback) {
+  let done = false;
+  const runOnce = () => {
+    if (done) return;
+    done = true;
+    callback();
+  };
+  if (document.readyState === "complete") runOnce();
+  else window.addEventListener("load", runOnce, { once: true });
+  setTimeout(runOnce, 2000);
+}

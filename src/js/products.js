@@ -9,8 +9,10 @@ import {
   makeMagnetic,
   numberItems,
   setupBackToTop,
+  canShow3D,
+  whenPageSettled,
 } from "./site.js";
-import { initSiteEffects, scrambleOnReveal, revealWordsOnScroll } from "./effects.js?v=3";
+import { initSiteEffects, scrambleOnReveal, revealWordsOnScroll } from "./effects.js?v=4";
 
 revealOnScroll();
 showScrollProgress();
@@ -24,6 +26,16 @@ document.querySelectorAll(".feature-grid").forEach((grid) => {
 initSiteEffects();
 scrambleOnReveal(document.querySelectorAll(".hero-tag"));
 revealWordsOnScroll(document.querySelectorAll(".products-hero h1, .detail-head h2, .product-cta h2"));
+
+// A small 3D model in each product panel (product-scenes.js), where WebGL
+// works. three.js is large, so it is only fetched once the page has settled.
+if (canShow3D()) {
+  whenPageSettled(() => {
+    import("./product-scenes.js?v=2")
+      .then(({ startProductScenes }) => startProductScenes(document.querySelectorAll(".product-detail")))
+      .catch(() => {});   // the panels simply stay as they are
+  });
+}
 
 
 /* ---------- Hero: the stack of product cards ---------- */
