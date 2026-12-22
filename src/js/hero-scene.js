@@ -7,7 +7,7 @@
      (analytics) and a beacon sending out signal rings (IoT). Data pulses run
      along cables from each tile to the platform.
    - The camera leans toward the mouse and swings round as the hero scrolls
-     away. Hovering a tile lights it up and speeds it up.
+     away. Hovering a tile lights it up and pops it out.
 
    home.js loads this file only when WebGL works and motion is allowed;
    otherwise the SVG illustration (assets/hero-scene.svg) stays.
@@ -524,11 +524,12 @@ export async function startHeroScene(hero, fallback) {
     const hovered = hoveredTile();
     tiles.forEach((tile, i) => {
       tile.hover += ((tile === hovered ? 1 : 0) - tile.hover) * 0.1;
-      const speed = 1 + tile.hover * 2;
-      tile.update(time, speed);
-      cables[i](time, speed);
+      tile.update(time, 1);
+      cables[i](time, 1);
       tile.edges.material.opacity = 0.45 + tile.hover * 0.55;
-      tile.group.position.y = -0.1 + tile.hover * 0.18;
+      // pop out: lift up and grow a little, animations keep their normal pace
+      tile.group.position.y = -0.1 + tile.hover * 0.4;
+      tile.group.scale.setScalar(1 + tile.hover * 0.12);
     });
     ring.material.opacity = 0.35 + 0.3 * Math.sin(time * 1.5);
     pad.light.material.emissiveIntensity = 0.5 + 0.5 * Math.sin(time * 3);

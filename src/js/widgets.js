@@ -1,10 +1,14 @@
 /* ------------------------------------------------------------------ *
- * LIVE WIDGETS — seven smoked-glass factory widgets on an 11 s loop.
+ * LIVE WIDGETS — seven smoked-glass factory widgets.
  * Plain-JS port of the "Paper Widgets (Cables)" motion spec.
  *
- * Every frame is a pure function of loop time t (seconds): each widget
- * registers a writer that sets its own elements from t. The loop starts
- * when the section scrolls into view and pauses when it leaves.
+ * Every frame is a pure function of time t (seconds): each widget
+ * registers a writer that sets its own elements from t. The intro and the
+ * one-off moments (toggle, calendar roll) play once, in the first ~7 s;
+ * after that t keeps growing and only the live details move (equaliser,
+ * timer, counters, shimmer, the products player skipping through all four
+ * products every few seconds), so nothing restarts. The clock
+ * runs while the section is in view and pauses when it leaves.
  * window.__render(t) draws any moment (for frame-by-frame export).
  *
  * To change the words and numbers, edit CONTENT below.
@@ -29,17 +33,20 @@
       from: "Discover",
       to: "Deploy",
     },
-    // Our products: the player switches from ERP to Sign
+    // Our products: the player skips through all four, round and round.
+    // icon is a key of PRODUCT_ICONS (the same symbols as the Products section).
     line: {
       label: "Our products",
-      coverMark: "ERP—01",
       jobs: [
-        { title: "ERP", detail: "ERPNext-powered · Enterprise", length: 228, from: 72 },
-        { title: "Sign", detail: "Documenso-powered · E-Signature", length: 245, from: 0 },
+        { title: "ERP", icon: "erp", detail: "ERPNext-powered · Enterprise", length: 228, from: 72 },
+        { title: "Ghost Jobs", icon: "ghost", detail: "AI job-post checker · Beta", length: 196, from: 0 },
+        { title: "CBM Calculator", icon: "cbm", detail: "Freight volume · Free", length: 174, from: 0 },
+        { title: "Sign", icon: "sign", detail: "Documenso-powered · E-Signature", length: 245, from: 0 },
       ],
     },
     // Build step: iterative sprints with weekly demos
-    timer: { label: "Next demo", minutes: 25, caption: "Weekly sprint demo" },
+    // a live clock: the visitor's current time shifted by offsetHours
+    timer: { label: "Next demo", offsetHours: -5, caption: "Weekly sprint demo" },
     // Custom ERP: a production dashboard
     output: {
       label: "ERP · Production",
@@ -96,20 +103,17 @@
   };
   const seg = (t, a, b, f = inOut) => f((t - a) / (b - a));
   const clock = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-  const clock2 = (s) =>
-    String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
   /* =========================== TIMELINE =========================== */
-  const LOOP = 11;
   const STILL_AT = 5.3;
   const ENTER_START = 0.1, ENTER_END = 0.75, ENTER_STAGGER = 0.08;
   const ENTER_RISE = 22, ENTER_SCALE = 0.955, ENTER_GROW = 0.045;
   const TEMP_COUNT = [1.0, 2.2], SUN_RISE = [1.2, 2.8], SUN_SHOW = [1.2, 1.4], SUN_SHARE = 0.62;
   const GLOW_R = 12, GLOW_PULSE = 3, GLOW_SPEED = 3;
   const EQ_ON = 1.2, EQ_REST = 3, EQ_MIN = 4, EQ_RANGE = 10, EQ_SPEED = 5, EQ_SPREAD = 1.7;
-  const PROGRESS_IN = [1.1, 1.6], PLAY_FROM = 1.2, SKIP = 6.0;
+  const PROGRESS_IN = [1.1, 1.6], PLAY_FROM = 1.2, SKIP = 6.0, SKIP_EVERY = 5;
   const COVER_SHIFT = -40, COVER_SHRINK = 0.06, COVER_FADE = 0.9, PRESS_SCALE = 0.12, PRESS_WASH = 0.07;
-  const TIMER_START = 1.4, TIMER_SPEED = 12, TICKS_IN = [0.9, 1.6], TICK_FADE = 60, TICK_LAG = 0.6;
+  const TIMER_START = 1.4, TICKS_IN = [0.9, 1.6], TICK_FADE = 60, TICK_LAG = 0.6;
   const STEPS_COUNT = [1.3, 2.7], STEPS_BARS = [1.4, 2.0], STEPS_BAR_STAGGER = 0.08, STEPS_WALK = 6, STEPS_RATE = 3;
   const BATTERY_FILL = [1.5, 2.5], BATTERY_STAGGER = 0.12, CHARGE_FROM = 2.6, CHARGE_RATE = 0.004;
   const SHIMMER_SPEED = 0.55, SHIMMER_FROM = -30, SHIMMER_SPAN = 130;
@@ -166,6 +170,34 @@
       "M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L14.9 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.4 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.9h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"
     ),
   };
+  /* Product symbols on a 48-unit grid, copied from the Products section */
+  const PRODUCT_ICONS = {
+    erp:
+      '<rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="2"/>' +
+      '<path d="M14 20h20M14 28h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="36" cy="28" r="3" stroke="currentColor" stroke-width="2"/>',
+    ghost:
+      '<path d="M24 6C14 6 8 14 8 22v16l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3V22c0-8-6-16-16-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="19" cy="20" r="2" fill="currentColor"/><circle cx="29" cy="20" r="2" fill="currentColor"/>',
+    cbm:
+      '<path d="M24 5l16 9v20L24 43 8 34V14L24 5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M8 14l16 9 16-9M24 23v20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    sign:
+      '<path d="M6 42l3-9 24-24 6 6L15 39l-9 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M30 12l6 6M24 20l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  };
+  function productIcon(name, size, parent) {
+    const wrap = document.createElementNS(NS, "svg");
+    wrap.setAttribute("width", size);
+    wrap.setAttribute("height", size);
+    wrap.setAttribute("viewBox", "0 0 48 48");
+    wrap.setAttribute("fill", "none");
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = PRODUCT_ICONS[name];
+    parent.appendChild(wrap);
+    return wrap;
+  }
+
   function icon(name, size, parent) {
     const wrap = document.createElementNS(NS, "svg");
     wrap.setAttribute("width", size);
@@ -244,16 +276,25 @@
   /* ================ 2. PRODUCTION LINE (now playing) ================ */
   (function () {
     const C = CONTENT.line;
-    const [FIRST, SECOND] = C.jobs;
+    const JOBS = C.jobs;
+    const N = JOBS.length;
     const T = tile(1, 1, 0, { wide: true, cls: "pw-player" });
     const cover = h("div", "pw-np-cover", T);
-    const coverA = h("div", "pw-np-art pw-np-artA", cover);
-    h("div", "pw-np-aDisc", coverA);
-    h("div", "pw-np-aRule", coverA);
-    h("div", "pw-np-aMark", coverA, C.coverMark);
-    const coverB = h("div", "pw-np-art pw-np-artB", cover);
-    h("div", "pw-np-bDisc", coverB);
-    h("div", "pw-np-bSquare", coverB);
+    // one cover per product: its symbol, big and glowing, plus "01 / 04 · ERP"
+    const arts = JOBS.map((job, i) => {
+      const art = h("div", "pw-np-art", cover);
+      productIcon(job.icon, 104, h("div", "pw-np-symbol", art));
+      h("div", "pw-np-aRule", art);
+      h("div", "pw-np-aMark", art, `${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")} · ${job.title}`);
+      return art;
+    });
+    // all four symbols in a row, the playing one lit
+    const strip = h("div", "pw-np-strip", cover);
+    const chips = JOBS.map((job) => {
+      const chip = h("div", "pw-np-chip", strip);
+      productIcon(job.icon, 16, chip);
+      return chip;
+    });
     label(T, C.label);
     const eqBox = h("div", "pw-np-eq", T);
     const eq = [0, 1, 2, 3, 4].map((i) => {
@@ -276,22 +317,45 @@
     onFrame((t) => {
       const on = t > EQ_ON;
 
-      const sw = seg(t, SKIP + 0.1, SKIP + 0.6);
-      coverA.style.transform = `translateX(${COVER_SHIFT * sw}px) scale(${1 - COVER_SHRINK * sw})`;
-      coverA.style.opacity = String(1 - sw * COVER_FADE);
-      coverB.style.transform = `translateX(${(1 - sw) * COVER_W}px)`;
+      // skips happen at SKIP, then every SKIP_EVERY seconds: ERP → Ghost Jobs → CBM → Sign → ERP …
+      const n = t < SKIP ? -1 : Math.floor((t - SKIP) / SKIP_EVERY); // skips so far, minus one
+      const since = n < 0 ? -1 : t - (SKIP + n * SKIP_EVERY); // seconds since the latest skip
+      const toNext = SKIP + (n + 1) * SKIP_EVERY - t; // seconds until the next one
+      const cur = (n + 1) % N;
+      const prev = (n + N) % N;
 
-      const second = t > SKIP + 0.3;
-      const job = second ? SECOND : FIRST;
+      // the new cover slides in over the old one, which drifts left and fades
+      const sw = n < 0 ? 1 : seg(since, 0.1, 0.6);
+      arts.forEach((art, i) => {
+        if (i === cur) {
+          art.style.zIndex = "2";
+          art.style.opacity = "1";
+          art.style.transform = `translateX(${(1 - sw) * COVER_W}px)`;
+        } else if (i === prev && n >= 0) {
+          art.style.zIndex = "1";
+          art.style.opacity = String(1 - sw * COVER_FADE);
+          art.style.transform = `translateX(${COVER_SHIFT * sw}px) scale(${1 - COVER_SHRINK * sw})`;
+        } else {
+          art.style.zIndex = "0";
+          art.style.opacity = "0";
+        }
+      });
+
+      const showCur = n < 0 || since > 0.3;
+      const job = JOBS[showCur ? cur : prev];
+      chips.forEach((chip, i) => chip.classList.toggle("pw-np-chipOn", i === (showCur ? cur : prev)));
       title.textContent = job.title;
       artist.textContent = job.detail;
-      const dip = String(1 - seg(t, SKIP + 0.2, SKIP + 0.32) * (1 - seg(t, SKIP + 0.32, SKIP + 0.55)));
+      const dip = String(1 - seg(since, 0.2, 0.32) * (1 - seg(since, 0.32, 0.55)));
       title.style.opacity = dip;
       artist.style.opacity = dip;
       length.textContent = clock(job.length);
 
-      let pos = second ? (t - SKIP - 0.4) * 1 : FIRST.from + (t - PLAY_FROM) * 1;
-      pos = Math.max(0, pos);
+      let pos;
+      if (n < 0) pos = job.from + (t - PLAY_FROM); // first track, from the intro
+      else if (showCur) pos = job.from + (since - 0.4); // new track, just started
+      else pos = job.from + (n === 0 ? SKIP - PLAY_FROM : SKIP_EVERY - 0.4) + since; // old track, last moment
+      pos = Math.max(0, pos) % job.length; // a track repeats instead of running past its end
       const f = clamp(pos / job.length) * seg(t, PROGRESS_IN[0], PROGRESS_IN[1]);
       fill.style.width = PROGRESS_W * f + "px";
       knob.style.left = PROGRESS_X + PROGRESS_W * f + "px";
@@ -302,7 +366,10 @@
         bar.style.height = hgt + "px";
       });
 
-      const pr = seg(t, SKIP - 0.1, SKIP, out) * (1 - seg(t, SKIP + 0.05, SKIP + 0.25));
+      // the next button presses down just before each skip and springs back just after
+      const press = seg(0.1 - toNext, 0, 0.1, out);
+      const release = n < 0 ? 0 : 1 - seg(since, 0.05, 0.25);
+      const pr = Math.max(press, release);
       next.style.transform = `scale(${1 - PRESS_SCALE * pr})`;
       next.style.background = `rgb(var(--ink-rgb) / ${PRESS_WASH * pr})`;
     });
@@ -332,12 +399,17 @@
       );
     });
     const digits = h("div", "pw-ft-digits", T);
+    const hhmm = h("span", "", digits);
+    const ampm = h("span", "pw-ft-ampm", digits);
     h("div", "pw-ft-caption", T, C.caption);
 
     onFrame((t) => {
-      const run = Math.max(0, t - TIMER_START) * TIMER_SPEED;
-      const sec = Math.floor(run % 60);
-      digits.textContent = clock2(C.minutes * 60 - run);
+      // real time, shifted: the ticks fill up with the seconds like a clock
+      const now = new Date(Date.now() + C.offsetHours * 3600 * 1000);
+      const hours = now.getHours();
+      hhmm.textContent = (hours % 12 || 12) + ":" + String(now.getMinutes()).padStart(2, "0");
+      ampm.textContent = hours < 12 ? "AM" : "PM";
+      const sec = now.getSeconds();
       const intro = seg(t, TICKS_IN[0], TICKS_IN[1]);
       ticks.forEach((line, i) => {
         line.classList.toggle("pw-ft-lit", t > TIMER_START && i <= sec);
@@ -400,7 +472,7 @@
     onFrame((t) => {
       rows.forEach(({ device, level, fill, shimmer, bolt }, i) => {
         let lv = device.level * seg(t, BATTERY_FILL[0] + i * BATTERY_STAGGER, BATTERY_FILL[1] + i * BATTERY_STAGGER, out);
-        if (device.active) lv += t > CHARGE_FROM ? (t - CHARGE_FROM) * CHARGE_RATE : 0;
+        if (device.active) lv = Math.min(1, lv + (t > CHARGE_FROM ? (t - CHARGE_FROM) * CHARGE_RATE : 0));
         fill.style.width = lv * 100 + "%";
         level.textContent = Math.round(lv * 100) + "%";
         if (shimmer) {
@@ -504,7 +576,7 @@
   const tick = (now) => {
     if (t0 === null) t0 = now - elapsedS * 1000;
     elapsedS = (now - t0) / 1000;
-    draw(elapsedS % LOOP);
+    draw(elapsedS); // no wrap-around: the intro plays once, then only live details move
     raf = requestAnimationFrame(tick);
   };
 

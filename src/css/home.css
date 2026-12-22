@@ -405,33 +405,9 @@ body.nav-open { overflow: hidden; }
 }
 
 
-/* ---------- Moving outline: a streak of light circles each About stat and How We Work step ---------- */
+/* ---------- Entrance stagger for the About stats and How We Work steps ---------- */
 
-.stat-box::after,
-.step::after {
-  content: '';
-  position: absolute; inset: 0;
-  padding: 2px;                      /* ring thickness */
-  background: conic-gradient(from var(--ring-a),
-    transparent 0deg 200deg,
-    rgba(0,255,178,.3) 285deg,
-    var(--hex) 335deg,
-    #b8fff0 352deg,
-    transparent 360deg);
-  /* show only the ring: the whole box minus its content box */
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: .9;
-  animation: ringSpin 4.5s linear infinite;
-  animation-delay: calc(var(--ring-index, 0) * -1.1s);   /* each card starts at a different point */
-  transition: opacity .3s;
-  pointer-events: none;
-}
-.stat-box:hover::after,
-.step:hover::after { opacity: 1; }
-
-/* --ring-index also staggers the entrance animations */
+/* --ring-index is each box's position: it delays its entrance animation */
 .stat-box:nth-child(2), .step:nth-child(2) { --ring-index: 1; }
 .stat-box:nth-child(3), .step:nth-child(3) { --ring-index: 2; }
 .stat-box:nth-child(4), .step:nth-child(4) { --ring-index: 3; }
@@ -770,33 +746,7 @@ body.pmodal-lock { overflow: hidden; }
   display: grid; grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--steel);
 }
-/* On reveal a green line draws across the top, then each step follows it */
-.process-steps::before {
-  content: '';
-  position: absolute; left: -1px; right: -1px; top: -1px; z-index: 2;
-  height: 2px;
-  background: linear-gradient(90deg, var(--hex), rgba(0,255,178,.15));
-  box-shadow: 0 0 12px rgba(0,255,178,.5);
-  transform: scaleX(0); transform-origin: left;
-  transition: transform 1.6s var(--ease-out) .3s;
-}
-.process-steps.visible::before { transform: scaleX(1); }
-
-/* Then a pulse of light keeps running along that line, like a task moving
-   down a cable, and lights each step's node as it passes. One run takes the
-   first half of each 6s cycle. */
-.process-steps::after {
-  content: '';
-  position: absolute; left: -1px; right: -1px; top: -2px; z-index: 3;
-  height: 4px;
-  background: radial-gradient(closest-side, #e6fff7, var(--hex) 45%, transparent) no-repeat;
-  background-size: 140px 100%;
-  background-position: -140px 0;
-  filter: drop-shadow(0 0 6px var(--hex));
-  pointer-events: none;
-}
-.process-steps.visible::after { animation: pulseRun 6s linear 2s infinite; }
-
+/* On reveal each step rises in, in turn */
 .step {
   position: relative;
   padding: 2.5rem 2rem;
@@ -807,19 +757,6 @@ body.pmodal-lock { overflow: hidden; }
 .step:hover { background: var(--dark2); }
 .process-steps.visible .step {
   animation: stepIn .9s var(--ease-out) calc(.35s + var(--ring-index, 0) * .22s) backwards;
-}
-
-/* The step's node on the line, above its number. It lights up when the pulse
-   reaches it: the delay is when the pulse gets there (about .7s per step). */
-.step::before {
-  content: '';
-  position: absolute; top: -5px; left: 2rem; z-index: 4;
-  width: 9px; height: 9px;
-  border: 1px solid var(--steel); border-radius: 50%;
-  background: var(--dark);
-}
-.process-steps.visible .step::before {
-  animation: nodePing 6s ease-out calc(2.15s + var(--ring-index, 0) * .7s) infinite;
 }
 
 .step-num {
@@ -845,7 +782,6 @@ body.pmodal-lock { overflow: hidden; }
 
 @media (max-width: 900px) {
   .process-steps { grid-template-columns: repeat(2, 1fr); }
-  .process-steps::after { display: none; }   /* the line is only along the top row here */
   .step { border-bottom: 1px solid var(--steel); }
   .step:nth-child(2), .step:nth-child(4) { border-right: none; }
 }
@@ -860,17 +796,6 @@ body.pmodal-lock { overflow: hidden; }
 @keyframes numGlow {
   0%   { color: var(--hex); text-shadow: 0 0 24px rgba(0,255,178,.8); }
   100% { color: var(--steel); text-shadow: none; }
-}
-@keyframes pulseRun {
-  0%        { background-position: -140px 0; }
-  50%, 100% { background-position: calc(100% + 140px) 0; }
-}
-/* Flash and a ring spreading out, stay lit, then switch off before the next run */
-@keyframes nodePing {
-  0%      { background: var(--hex); border-color: var(--hex); box-shadow: 0 0 0 0 rgba(0,255,178,.7), 0 0 14px var(--hex); }
-  20%     { box-shadow: 0 0 0 12px rgba(0,255,178,0), 0 0 8px rgba(0,255,178,.5); }
-  55%     { background: var(--hex); border-color: var(--hex); box-shadow: 0 0 6px rgba(0,255,178,.4); }
-  75%, 100% { background: var(--dark); border-color: var(--steel); box-shadow: none; }
 }
 
 
@@ -1080,6 +1005,4 @@ body.pmodal-lock { overflow: hidden; }
   .ticker-inner { animation: none !important; }
   .h1-line > span,
   .hero h1 .accent { animation: none !important; }
-  .process-steps::before { transform: scaleX(1); }
-  .process-steps::after { display: none; }
 }

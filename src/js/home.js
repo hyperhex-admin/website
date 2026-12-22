@@ -19,7 +19,6 @@ import {
   scrambleOnReveal,
   revealWordsOnScroll,
   speedUpOnScroll,
-  rippleDotField,
 } from "./effects.js?v=4";
 
 revealOnScroll();
@@ -34,8 +33,6 @@ scrambleOnReveal(document.querySelectorAll(".hero-tag, .section-label"));
 revealWordsOnScroll(document.querySelectorAll(".section-title, .pw-header h2, .cta-section h2"));
 // The ticker and the products strip (built by products-carousel.js) race while you scroll
 speedUpOnScroll(document.querySelectorAll(".ticker-inner, .products-track"));
-// A dot-matrix field behind the technology stack that reacts to the mouse
-rippleDotField(document.querySelectorAll(".stack"));
 
 
 /* ---------- Mobile menu ---------- */
