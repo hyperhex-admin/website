@@ -459,6 +459,32 @@ body.nav-open { overflow: hidden; }
   box-shadow: 0 24px 50px -24px rgba(0,0,0,.9), 0 0 40px -12px rgba(0,255,178,.3);
 }
 
+/* Drag a card onto another to swap them (home.js) */
+.service-card { cursor: grab; touch-action: pan-y; }
+.services-grid.is-sorting, .services-grid.is-sorting .service-card { cursor: grabbing; }
+
+/* The card being dragged follows the pointer: no lag, above everything, lets the
+   pointer through so the card underneath can be found */
+.service-card.is-dragging {
+  z-index: 5;
+  pointer-events: none;
+  animation-play-state: paused;
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+  background: var(--dark3);
+  border-color: rgba(0,255,178,.6);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.95), 0 0 50px -10px rgba(0,255,178,.4);
+}
+
+/* The card it would swap with */
+.service-card.is-drop-target {
+  border-color: var(--hex);
+  border-style: dashed;
+  background: var(--dark3);
+}
+
+/* While cards glide into their new places they ride above the rest */
+.service-card.is-moving { z-index: 3; }
+
 /* Hover: a green line sweeps across the top edge */
 .service-card::before {
   content: '';

@@ -242,8 +242,9 @@ document.querySelectorAll(".service-card").forEach((card) => {
     card.style.setProperty("--mx", event.clientX - box.left + "px");
     card.style.setProperty("--my", event.clientY - box.top + "px");
 
-    // Tilt for mouse only
+    // Tilt for mouse only, and not while the card is being dragged
     if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+    if (card.classList.contains("is-dragging")) return;
     const x = (event.clientX - box.left) / box.width - 0.5;   // -0.5 … 0.5
     const y = (event.clientY - box.top) / box.height - 0.5;
     const angle = MAX_TILT * 2 * Math.hypot(x, y);
@@ -254,6 +255,146 @@ document.querySelectorAll(".service-card").forEach((card) => {
     card.style.rotate = "";
   });
 });
+
+
+/* ---------- Services: drag a card onto another to swap them ---------- */
+// Mouse: press and drag. Touch: press and hold for a moment, then drag
+// (a quick swipe still scrolls the page). When the card is dropped on another
+// card the two trade places, gliding from where they were to their new spots.
+
+const servicesGrid = document.querySelector(".services-grid");
+const DRAG_THRESHOLD = 6;  // px the mouse must move before a drag starts
+const TOUCH_HOLD = 350;    // ms a finger must rest before a drag starts
+const SWAP_DURATION = 600; // ms for the glide into place
+
+if (servicesGrid) {
+  // The float phase is set by position (nth-child) in CSS; pin it to each card
+  // so it doesn't jump when the card moves.
+  servicesGrid.querySelectorAll(".service-card").forEach((card, i) => {
+    card.style.setProperty("--float-index", i);
+  });
+
+  let press = null;   // { card, pointerId, startX, startY, holdTimer }
+  let drag = null;    // { card, startX, startY, target }
+
+  function swapElements(a, b) {
+    const marker = document.createComment("");
+    a.replaceWith(marker);
+    b.replaceWith(a);
+    marker.replaceWith(b);
+  }
+
+  // Animate each card from the box it was in (`from`) to where it is now
+  function glideFrom(card, from) {
+    if (reducedMotion.matches) return;
+    const to = card.getBoundingClientRect();
+    // Compare centres, so a card dropped while slightly enlarged still lines up
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    card.classList.add("is-moving");
+    card.animate(
+      [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
+      { duration: SWAP_DURATION, easing: "cubic-bezier(.2,.8,.2,1)" }
+    ).finished.finally(() => card.classList.remove("is-moving"));
+  }
+
+  function startDrag(event) {
+    const { card } = press;
+    drag = { card, startX: press.startX, startY: press.startY, target: null };
+    card.style.rotate = "";
+    card.classList.add("is-dragging");
+    servicesGrid.classList.add("is-sorting");
+    moveDrag(event);
+  }
+
+  function moveDrag(event) {
+    const { card } = drag;
+    card.style.transform =
+      `translate(${event.clientX - drag.startX}px, ${event.clientY - drag.startY}px) scale(1.04)`;
+
+    // The dragged card ignores the pointer (CSS), so this finds what is beneath it
+    const below = document.elementFromPoint(event.clientX, event.clientY);
+    const target = below && below.closest(".service-card");
+    const next = target && target !== card && servicesGrid.contains(target) ? target : null;
+    if (next !== drag.target) {
+      if (drag.target) drag.target.classList.remove("is-drop-target");
+      if (next) next.classList.add("is-drop-target");
+      drag.target = next;
+    }
+  }
+
+  function endDrag() {
+    const { card, target } = drag;
+    drag = null;
+    servicesGrid.classList.remove("is-sorting");
+
+    const cardFrom = card.getBoundingClientRect(); // where it was dropped
+    const targetFrom = target && target.getBoundingClientRect();
+
+    // Drop the drag offset while .is-dragging still turns off the transform
+    // transition, so the card doesn't also slide back on its own
+    card.style.transform = "";
+    card.getBoundingClientRect();
+    card.classList.remove("is-dragging");
+    if (target) {
+      target.classList.remove("is-drop-target");
+      swapElements(card, target);
+      glideFrom(target, targetFrom);
+    }
+    glideFrom(card, cardFrom); // into its new place, or back home
+  }
+
+  function clearPress() {
+    if (!press) return;
+    clearTimeout(press.holdTimer);
+    press = null;
+  }
+
+  servicesGrid.addEventListener("pointerdown", (event) => {
+    const card = event.target.closest(".service-card");
+    if (!card || !event.isPrimary || event.button !== 0 || drag) return;
+    if (!card.classList.contains("visible")) return;
+
+    press = { card, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY };
+    if (event.pointerType === "mouse") {
+      event.preventDefault(); // no text selection while dragging
+    } else {
+      press.holdTimer = setTimeout(() => {
+        if (press) startDrag(press.lastEvent || event);
+      }, TOUCH_HOLD);
+    }
+  });
+
+  window.addEventListener("pointermove", (event) => {
+    if (drag) { moveDrag(event); return; }
+    if (!press || event.pointerId !== press.pointerId) return;
+    press.lastEvent = event;
+    const moved = Math.hypot(event.clientX - press.startX, event.clientY - press.startY);
+    if (event.pointerType === "mouse") {
+      if (moved > DRAG_THRESHOLD) startDrag(event);
+    } else if (moved > 10) {
+      clearPress(); // the finger moved before the hold finished: it's a scroll
+    }
+  });
+
+  function onRelease() {
+    if (drag) endDrag();
+    clearPress();
+  }
+  window.addEventListener("pointerup", onRelease);
+  window.addEventListener("pointercancel", onRelease);
+
+  // Once a touch drag has started, stop the page from scrolling under it
+  servicesGrid.addEventListener("touchmove", (event) => {
+    if (drag) event.preventDefault();
+  }, { passive: false });
+
+  // A long press on touch would otherwise open the browser's context menu
+  servicesGrid.addEventListener("contextmenu", (event) => {
+    if (drag || press) event.preventDefault();
+  });
+}
 
 
 /* ---------- Contact form → email ---------- */
