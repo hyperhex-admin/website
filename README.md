@@ -54,11 +54,13 @@ When you change a CSS or JS file, bump its `?v=` number in the pages that load i
 
 ## Contact forms → email
 
-Both forms (homepage "Send Message" and the "Request a Website" form) POST to FormSubmit, which delivers every submission to `support@shreeachyutam.in`. No backend, API key, or Firebase project is needed.
+Both forms (homepage "Send Message" and the "Request a Website" form) POST to [Web3Forms](https://web3forms.com), which delivers every submission to `support@shreeachyutam.in`. No backend is needed.
 
-**One-time setup:** the first time a form is submitted, FormSubmit emails a confirmation link to `support@shreeachyutam.in`. Open that email and click the link to activate the address. After that, all submissions land in the inbox automatically.
+The Web3Forms access key is in `src/js/home.js`, `src/js/partnership.js` and the hidden `access_key` input of each form. It is safe to be public: it can only send to `support@shreeachyutam.in`. Web3Forms rejects server-side requests (curl etc.) on the free plan, so test from a browser.
 
-The forms also have a native `action` fallback, so they still work if JavaScript fails (the visitor is taken to FormSubmit's thank-you page instead of seeing the on-page success modal).
+If the email service does not answer within 15 seconds, the form shows an error asking the visitor to email support directly.
+
+The forms also have a native `action` fallback, so they still work if JavaScript fails (the visitor is taken to Web3Forms' thank-you page instead of seeing the on-page success modal).
 
 ## Product availability toggle
 

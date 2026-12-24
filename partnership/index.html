@@ -105,8 +105,9 @@
   </div>
 
   <p class="section-label enter" style="--d:.62s">Tell us about your website</p>
-  <form class="enter" style="--d:.7s" id="partnerForm" action="https://formsubmit.co/support@shreeachyutam.in" method="POST">
-    <input type="hidden" name="_subject" value="New Website Request from Shree Achyutam Website">
+  <form class="enter" style="--d:.7s" id="partnerForm" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="beff2321-69a0-402b-b7c4-df1632b5bc19">
+    <input type="hidden" name="subject" value="New Website Request from Shree Achyutam Website">
     <div class="form-row">
       <div class="form-field">
         <label class="form-label" for="name">Your Name *</label>
@@ -147,7 +148,7 @@
       <label class="form-label" for="message">Tell us about your project</label>
       <textarea class="form-textarea" id="message" name="message" placeholder="What pages do you need? Any features, products or goals we should know about?"></textarea>
     </div>
-    <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="text" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="brief-progress" id="briefProgress">
       <span>Your brief</span>
       <div class="bp-track"><div class="bp-fill" id="bpFill"></div></div>
@@ -210,6 +211,6 @@
   </div>
 </footer>
 
-<script type="module" src="/src/js/partnership.js?v=5"></script>
+<script type="module" src="/src/js/partnership.js?v=6"></script>
 </body>
 </html>

@@ -454,8 +454,9 @@
   <p class="section-label reveal">Get In Touch</p>
   <h2 class="reveal" style="--d:.1s">Let's build<br><span class="text-accent">something real.</span></h2>
   <p class="cta-text reveal" style="--d:.2s">Tell us about your manufacturing challenge. We'll come back with a realistic plan — not a sales pitch.</p>
-  <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/support@shreeachyutam.in" method="POST" style="--d:.3s">
-    <input type="hidden" name="_subject" value="New Project Inquiry from Shree Achyutam Website">
+  <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" style="--d:.3s">
+    <input type="hidden" name="access_key" value="beff2321-69a0-402b-b7c4-df1632b5bc19">
+    <input type="hidden" name="subject" value="New Project Inquiry from Shree Achyutam Website">
     <div class="form-row">
       <div class="form-field">
         <label class="form-label" for="name">Your Name *</label>
@@ -480,7 +481,7 @@
       <label class="form-label" for="message">Tell us about your project</label>
       <textarea class="form-textarea" id="message" name="message" placeholder="Describe your manufacturing challenge, current systems, timeline, and any specific requirements..."></textarea>
     </div>
-    <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="text" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="btn-primary form-submit" id="submitBtn">
       <span id="btnText">Send Message</span>
       <span id="btnLoading" hidden>Sending...</span>
@@ -567,7 +568,7 @@
 }
 </script>
 <script src="/src/js/product-status.js?v=3"></script>
-<script type="module" src="/src/js/home.js?v=11"></script>
+<script type="module" src="/src/js/home.js?v=12"></script>
 <script src="/src/js/widgets.js?v=5" defer></script>
 <script src="/src/js/products-carousel.js?v=3" defer></script>
 </body>

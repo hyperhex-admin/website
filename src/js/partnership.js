@@ -196,9 +196,11 @@ successOverlay.addEventListener("click", hideSuccess);
 
 
 /* ---------- Sending the form → email ---------- */
-// FormSubmit emails every request to support@shreeachyutam.in.
+// Web3Forms emails every request to support@shreeachyutam.in (the key only allows sending to that inbox).
 
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/support@shreeachyutam.in";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const FORM_ACCESS_KEY = "beff2321-69a0-402b-b7c4-df1632b5bc19";
+const FORM_TIMEOUT_MS = 15000;
 
 const submitButton = document.getElementById("submitBtn");
 const formStatus = document.getElementById("formStatus");
@@ -216,17 +218,19 @@ function setSending(sending) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  // Spam trap: real visitors never fill the hidden _gotcha field
-  const spamTrap = form.elements._gotcha;
+  // Spam trap: real visitors never fill the hidden botcheck field
+  const spamTrap = form.elements.botcheck;
   if (spamTrap.value) return;
 
   const field = (id) => document.getElementById(id).value.trim();
   const email = field("email");
 
   const payload = {
-    _subject: "New Website Request from Shree Achyutam Website",
-    _replyto: email,
-    _gotcha: spamTrap.value,
+    access_key: FORM_ACCESS_KEY,
+    subject: "New Website Request from Shree Achyutam Website",
+    replyto: email,
+    from_name: "Shree Achyutam Website",
+    botcheck: spamTrap.value,
     Name: field("name"),
     "Work Email": email,
     Company: field("company"),
@@ -246,11 +250,10 @@ form.addEventListener("submit", async (event) => {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(FORM_TIMEOUT_MS),
     });
-    if (!response.ok) throw new Error("Email service returned " + response.status);
-
     const result = await response.json().catch(() => ({}));
-    if (String(result.success) === "false") {
+    if (!response.ok || result.success !== true) {
       throw new Error(result.message || "Email service rejected the submission");
     }
 
