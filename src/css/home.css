@@ -957,7 +957,9 @@ body.pmodal-lock { overflow: hidden; }
 }
 .form-success {
   position: fixed; top: 50%; left: 50%; z-index: 1001;
-  transform: translate(-50%, -50%);
+  /* `translate`, not `transform`: the fadeUp animation sets transform and would
+     otherwise drop the centring while it runs (popup jumped from left to centre) */
+  translate: -50% -50%;
   padding: 2rem 3rem;
   text-align: center;
   background: var(--dark2); border: 1px solid var(--hex);
